@@ -1,11 +1,12 @@
-export function formatPrice(value) {
+export function formatPrice(price) {
   try {
-    const number = new Intl.NumberFormat("ru-RU", {
+    const number = new Intl.NumberFormat("en-US", {
+      currency: "USD",
       maximumFractionDigits: 0,
-    }).format(value);
+    }).format(price);
 
-    return `${number} сом`;
+    return `$ ${number}`;
   } catch {
-    return String(value);
+    return String(price);
   }
 }

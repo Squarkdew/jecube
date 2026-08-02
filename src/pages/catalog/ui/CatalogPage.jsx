@@ -1,54 +1,82 @@
 import { getProducts } from "@/entities/product";
-import Container from "@/shared/ui/container/Container";
-import Loader from "@/shared/ui/loader/Loader";
-import H1 from "@/shared/ui/text/Text";
 
 import { ProductGrid } from "@/widgets/product-grid/ui/ProductGrid";
 import React, { useEffect, useState } from "react";
 import cls from "./CatalogPage.module.scss";
+import ErrorPage from "@/pages/error-page/ui/ErrorPage";
+import Loading from "@/shared/ui/loading/Loading";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { getCategory } from "@/entities/category/model/category.api";
+import CatalogTypesNav from "./sections/CatalogTypesNav/CatalogTypesNav";
+import ProductEmpty from "@/widgets/product-empty/ui/ProductEmpty";
 
 export function CatalogPage() {
   const [products, setProducts] = useState([]);
-  const [status, setStatus] = useState("idle");
+  const [categoryInfo, setCategoryInfo] = useState([]);
+
+  const [error, setError] = useState(null);
+  const [productLoading, setProductLoading] = useState(false);
+  const [categoryLoading, setCategoryLoading] = useState(false);
+
+  const { gender, category, type } = useParams();
+
+  const navigate = useNavigate();
+
+  const get = async () => {
+    setProductLoading(true);
+
+    try {
+      const categoryRes = await getCategory(category);
+      const res = await getProducts({ gender, category, type });
+
+      setCategoryInfo(categoryRes);
+      setProducts(res);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setProductLoading(false);
+    }
+  };
 
   useEffect(() => {
-    let alive = true;
+    get();
+  }, [gender, category, type]);
 
-    async function load() {
-      setStatus("loading");
+  useEffect(() => {
+    const loadCategory = async () => {
+      setCategoryLoading(true);
+
       try {
-        const data = await getProducts();
-        if (!alive) return;
-        setProducts(data);
-        setStatus("succes");
-      } catch (e) {
-        if (!alive) return;
-        setStatus("error");
+        const data = await getCategory(category);
+        setCategoryInfo(data);
+      } catch (err) {
+        setError(err);
+      } finally {
+        setCategoryLoading(false);
       }
-    }
-
-    load();
-    return () => {
-      alive = false;
     };
-  }, []);
+
+    loadCategory();
+  }, [category]);
+
+  if (categoryLoading) return <Loading />;
+
+  if (error) return <ErrorPage status={error.status} />;
 
   return (
-    <Container>
-      <div className={cls.header}>
-        <H1>Каталог</H1>
+    <div className={cls.main}>
+      <div className={cls.title}>
+        <h1> {categoryInfo?.name}</h1>
       </div>
-      {status === "loading" && (
-        <div className={cls.center}>
-          <Loader />
-        </div>
-      )}
+      <CatalogTypesNav categoryInfo={categoryInfo} />
 
-      {status === "error" && (
-        <div className={cls.center}>Ошибка загрузки товаров</div>
-      )}
-
-      {status === "succes" && <ProductGrid products={products} />}
-    </Container>
+      <div className={cls.grid}>
+        <ProductGrid
+          products={products}
+          productLoading={productLoading}
+          onResent={() => navigate(`/${gender}/${category}`)}
+        />
+      </div>
+    </div>
   );
 }

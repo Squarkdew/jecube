@@ -1,0 +1,90 @@
+.main {
+  height: calc(100vh - 88px);
+  display: flex;
+  justify-content: space-between;
+  font-family: "Sora", sans-serif;
+  padding: 30px 0px;
+  margin-left: 9.3vw;
+  margin-right: 9.3vw;
+
+  .left {
+    .switcher {
+      display: flex;
+      gap: 10px;
+      font-weight: 500;
+
+      div {
+        padding: 15px 25px;
+      }
+
+      .login {
+        border-bottom: 2px solid #000;
+      }
+
+      .reg {
+        color: #858585;
+        cursor: pointer;
+      }
+    }
+
+    .text {
+      margin-top: 40px;
+
+      font-family: "Cormorant Garamond", serif;
+      font-size: 52px;
+      font-weight: 500;
+    }
+
+    .description {
+      color: #666666;
+
+      margin-top: 15px;
+      margin-bottom: 25px;
+    }
+
+    .form {
+      width: 45.41vw;
+    }
+  }
+
+  .right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      background-color: #f2f2f2;
+      width: 27.6vw;
+
+      .title {
+        font-size: 10px;
+        padding: 32px 32px 0px;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      .list {
+        .text {
+          border-bottom: 1px #e1dfd8 solid;
+          padding: 32px 0;
+          margin: 0 32px;
+          font-size: 14px;
+          color: #19110b;
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          svg {
+            width: 20px;
+            height: 20px;
+          }
+
+          &:last-child {
+            border: none;
+          }
+        }
+      }
+    }
+  }
+}

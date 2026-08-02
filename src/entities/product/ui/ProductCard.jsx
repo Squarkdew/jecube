@@ -3,19 +3,25 @@ import cls from "./ProductCard.module.scss";
 import { useMemo, useState } from "react";
 import VariantColorSelector from "@/features/select-product-variant/ui/VariantColorSelector";
 import ImageCarousel from "@/shared/ui/image-carousel/ImageCarousel";
+import { useNavigate } from "react-router-dom";
 
 export function ProductCard({ product }) {
   const { variants } = product;
+
+  const navigate = useNavigate();
 
   const [selectedVariantId, setSelectedVariantId] = useState(variants?.[0]?.id);
 
   const activeVariant = useMemo(
     () => variants.find((v) => v.id === selectedVariantId) ?? variants[0],
-    [variants, selectedVariantId],
+    [variants, selectedVariantId]
   );
 
   return (
-    <article className={cls.card}>
+    <article
+      className={cls.card}
+      onClick={() => navigate(`/products/${product.slug}`)}
+    >
       <div className={cls.imageWrap}>
         <ImageCarousel
           images={activeVariant?.images || []}
@@ -28,12 +34,6 @@ export function ProductCard({ product }) {
       <div className={cls.body}>
         <div>
           <h3 className={cls.title}>{product.name}</h3>
-
-          <div className={cls.price}>
-            {activeVariant.price !== null
-              ? formatPrice(activeVariant.price)
-              : "Цена не указана"}
-          </div>
         </div>
         {variants.length > 1 ? (
           <VariantColorSelector

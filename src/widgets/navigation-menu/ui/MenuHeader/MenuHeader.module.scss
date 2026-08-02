@@ -1,0 +1,36 @@
+.header {
+  height: 88px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 50px;
+
+  flex-shrink: 0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #191b1c;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header {
+    display: none;
+  }
+}

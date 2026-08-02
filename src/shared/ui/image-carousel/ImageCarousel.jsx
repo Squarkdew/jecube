@@ -3,6 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import cls from "./ImageCarousel.module.scss";
 import { useCoarsePointer } from "@/shared/lib/useCoarsePointer";
 import { FaChevronRight, FaChevronLeft } from "react-icons/fa";
+import { cdn } from "@/shared/lib/image/cdn";
 
 export default function ImageCarousel({
   images = [],
@@ -22,14 +23,13 @@ export default function ImageCarousel({
 
     return safe.map((img) => ({
       id: img.id,
-      src: apiBaseUrl + img.url,
+      url: img.url,
     }));
   }, [images, apiBaseUrl]);
   const isCoarsePointer = useCoarsePointer();
 
   const emblaOptions = useMemo(() => {
     if (isCoarsePointer) {
-      // ✅ Телефон: оставляем drag + “желе”
       return {
         loop: true,
         align: "start",
@@ -38,12 +38,11 @@ export default function ImageCarousel({
       };
     }
 
-    // ✅ ПК: без drag мышкой + без “желе”
     return {
       loop: true,
       align: "start",
       dragFree: false,
-      watchDrag: true, // мышью нельзя “слайдить”
+      watchDrag: true,
       duration: 18,
     };
   }, [isCoarsePointer]);
@@ -74,7 +73,6 @@ export default function ImageCarousel({
     };
   }, [emblaApi, onSelect]);
 
-  // сброс на первую фотку при смене варианта
   useEffect(() => {
     if (!emblaApi) return;
     emblaApi.scrollTo(0, true);
@@ -96,14 +94,19 @@ export default function ImageCarousel({
         className,
       ].join(" ")}
     >
-      {/* viewport — это “корень”, который Embla таскает */}
       <div className={cls.viewport} ref={emblaRef}>
         <div className={cls.container}>
           {slides.map((s) => (
             <div className={cls.slide} key={s.id}>
               <img
                 className={cls.image}
-                src={s.src}
+                src={cdn(s.url, 800)}
+                srcSet={`
+                  ${cdn(s.url, 200)} 200w,
+                  ${cdn(s.url, 400)} 400w,
+                  ${cdn(s.url, 800)} 800w
+                `}
+                // src={s.url}
                 alt={altFallback}
                 loading="eager"
                 draggable={false}

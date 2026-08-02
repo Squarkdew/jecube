@@ -1,0 +1,29 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: transparent;
+  padding: 12px;
+}
+
+.content {
+  text-align: center;
+}
+
+.status {
+  font-size: 128px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.title {
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  color: #7f8c8d;
+}

@@ -1,0 +1,38 @@
+.main {
+  margin-bottom: 32px;
+  padding: 8px 3.125vw 12px;
+  font-family: "Sora", serif;
+  position: sticky;
+  top: 88px;
+  background-color: #fafafa;
+  z-index: 20;
+
+  .types {
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+
+    .navlink {
+      font-size: 14px;
+      font-weight: 300;
+      padding: 12px 0px;
+      text-decoration: none;
+      color: #707070;
+      border-radius: 7px;
+      text-transform: capitalize;
+    }
+
+    .active {
+      color: #000;
+    }
+
+    .indicator {
+      position: absolute;
+      bottom: 13px;
+      height: 2px;
+      background: #000;
+
+      transition: left 0.35s ease, width 0.35s ease;
+    }
+  }
+}

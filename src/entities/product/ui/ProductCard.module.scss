@@ -1,11 +1,10 @@
 .card {
   overflow: hidden;
-  background: #fff;
   cursor: pointer;
 }
 
 .imageWrap {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 0.85;
   background: rgba(0, 0, 0, 0.03);
 }
 
@@ -25,15 +24,14 @@
 }
 
 .body {
-  padding: 16px 16px 32px;
+  padding: 16px 8px;
   display: flex;
   justify-content: space-between;
-  align-items: end;
 }
 
 .title {
   font-size: 14px;
-  margin: 0 0 8px;
+  margin: 0;
   font-weight: 400;
 }
 

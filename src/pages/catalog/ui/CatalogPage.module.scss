@@ -1,11 +1,19 @@
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+.main {
+  .grid {
+    position: relative;
+    min-height: calc(100vh - 282px);
+    display: flex;
+    margin: 32px 16px 0px;
+  }
 
-.center {
-  flex: 1;
-  display: grid;
-  place-items: center;
+  .title {
+    padding: 0 3.125vw;
+    text-transform: capitalize;
+
+    h1 {
+      margin: 32px 0px 16px;
+      font-size: 32px;
+      font-weight: 300;
+    }
+  }
 }

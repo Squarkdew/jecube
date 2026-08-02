@@ -1,0 +1,48 @@
+.itemButton {
+  background: none;
+
+  border: none;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  font-family: "Sora", sans-serif;
+  text-transform: capitalize;
+
+  font-size: 16px;
+
+  line-height: 24px;
+
+  color: #191b1c;
+
+  text-align: left;
+
+  span {
+    position: relative;
+
+    display: inline-block;
+
+    &::after {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+
+      bottom: -4px;
+
+      width: 0;
+
+      height: 1px;
+
+      background: #191b1c;
+
+      transition: 0.25s ease;
+    }
+  }
+
+  &:hover span::after {
+    width: 100%;
+  }
+}

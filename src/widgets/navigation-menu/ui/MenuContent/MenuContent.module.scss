@@ -1,0 +1,57 @@
+.content {
+  flex: 1;
+
+  overflow: hidden;
+
+  .back {
+    display: flex;
+    padding: 20px 35px;
+
+    .button {
+      display: flex;
+
+      align-items: center;
+
+      gap: 3px;
+
+      background: none;
+
+      border: none;
+
+      padding: 0;
+
+      cursor: pointer;
+
+      font-family: "Sora", sans-serif;
+
+      text-transform: capitalize;
+
+      font-size: 15px;
+
+      font-weight: 400;
+
+      color: #191b1c;
+
+      span {
+        animation: titleEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+}
+
+@keyframes titleEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

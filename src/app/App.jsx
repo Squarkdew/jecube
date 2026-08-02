@@ -1,11 +1,37 @@
 import "@/shared/styles/globals.scss";
 import { BrowserRouter } from "react-router-dom";
-import { AppRouter } from "./router/AppRouter";
+import { Router } from "./router/router";
+import { useAuthStore } from "@/features/auth/model/useAuthStore";
+import { getMe } from "@/entities/user/api/getMe";
+import { useEffect } from "react";
 
 export function App() {
+  const setUser = useAuthStore((state) => state.setUser);
+  const finishChecking = useAuthStore((state) => state.finishChecking);
+
+  const initAuth = async () => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      finishChecking();
+      return;
+    }
+
+    try {
+      const user = await getMe();
+
+      setUser(user);
+    } catch (e) {
+      finishChecking();
+    }
+  };
+
+  useEffect(() => {
+    initAuth();
+  }, []);
   return (
     <BrowserRouter>
-      <AppRouter />
+      <Router />
     </BrowserRouter>
   );
 }
