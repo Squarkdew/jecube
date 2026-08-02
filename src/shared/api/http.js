@@ -3,7 +3,7 @@ import { useAuthStore } from "@/features/auth/model/useAuthStore";
 import axios from "axios";
 
 export const http = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: import.meta.env.VITE_SERVER_API_URL,
   withCredentials: true,
 });
 
@@ -27,9 +27,9 @@ http.interceptors.response.use(
 
       try {
         const { data } = await axios.post(
-          `${import.meta.env.VITE_API_URL}/auth/refresh`,
+          `${import.meta.env.VITE_SERVER_API_URL}/auth/refresh`,
           {},
-          { withCredentials: true },
+          { withCredentials: true }
         );
 
         const newToken = data.accessToken;
@@ -48,5 +48,5 @@ http.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  },
+  }
 );
