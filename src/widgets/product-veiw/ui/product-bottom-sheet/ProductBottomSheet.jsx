@@ -26,7 +26,28 @@ export default function ProductBottomSheet({ children }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const sheetRef = useRef(null);
-  const [canDrag, setCanDrag] = useState(false);
+  const [atTop, setAtTop] = useState(false);
+  const startY = useRef(0);
+
+  const handlePointerDown = (e) => {
+    if (!isOpen) return;
+
+    const sheet = sheetRef.current;
+
+    if (sheet?.scrollTop === 0) {
+      startY.current = e.clientY;
+    }
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isOpen) return;
+
+    const sheet = sheetRef.current;
+
+    if (sheet?.scrollTop === 0 && e.clientY > startY.current) {
+      controls.start(e);
+    }
+  };
 
   const snapTo = (position) => {
     animate(y, position, {
@@ -36,16 +57,6 @@ export default function ProductBottomSheet({ children }) {
     });
 
     setIsOpen(position === OPEN);
-  };
-
-  const handleDragStart = () => {
-    if (!isOpen) return true;
-
-    const sheet = sheetRef.current;
-
-    if (sheet?.scrollTop > 0) {
-      return false;
-    }
   };
 
   const handleDragEnd = () => {
@@ -72,11 +83,11 @@ export default function ProductBottomSheet({ children }) {
   };
 
   const handleSheetScroll = () => {
-    const el = sheetRef.current;
+    const sheet = sheetRef.current;
 
-    if (!el) return;
+    if (!sheet) return;
 
-    setCanDrag(el.scrollTop <= 0);
+    setAtTop(sheet.scrollTop <= 0);
   };
 
   return (
@@ -98,15 +109,9 @@ export default function ProductBottomSheet({ children }) {
       }}
       dragElastic={0.1}
       dragMomentum={true}
-      onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onScroll={handleSheetScroll}
       ref={sheetRef}
-      onPointerDown={(event) => {
-        if (sheetRef.current.scrollTop === 0 && isOpen) {
-          controls.start(event);
-        }
-      }}
     >
       <div
         className={cls.handle}
@@ -117,7 +122,13 @@ export default function ProductBottomSheet({ children }) {
         <div className={cls.line} />
       </div>
 
-      <div className={cls.content}>{children}</div>
+      <div
+        className={cls.content}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+      >
+        {children}
+      </div>
     </motion.div>
   );
 }

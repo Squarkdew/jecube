@@ -11,8 +11,8 @@
 
   z-index: 20;
 
-  overflow-y: scroll;
-  touch-action: none;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
 
