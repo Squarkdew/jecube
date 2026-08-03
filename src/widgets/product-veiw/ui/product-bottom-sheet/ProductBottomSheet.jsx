@@ -25,7 +25,7 @@ export default function ProductBottomSheet({ children }) {
 
   const [isOpen, setIsOpen] = useState(false);
 
-  const contentRef = useRef(null);
+  const sheetRef = useRef(null);
   const [canDrag, setCanDrag] = useState(false);
 
   const snapTo = (position) => {
@@ -36,6 +36,16 @@ export default function ProductBottomSheet({ children }) {
     });
 
     setIsOpen(position === OPEN);
+  };
+
+  const handleDragStart = () => {
+    if (!isOpen) return true;
+
+    const sheet = sheetRef.current;
+
+    if (sheet?.scrollTop > 0) {
+      return false;
+    }
   };
 
   const handleDragEnd = () => {
@@ -61,8 +71,8 @@ export default function ProductBottomSheet({ children }) {
     }
   };
 
-  const handleContentScroll = () => {
-    const el = contentRef.current;
+  const handleSheetScroll = () => {
+    const el = sheetRef.current;
 
     if (!el) return;
 
@@ -79,7 +89,7 @@ export default function ProductBottomSheet({ children }) {
       initial={{
         y: CLOSED,
       }}
-      drag={canDrag ? "y" : false}
+      drag="y"
       dragListener={false}
       dragControls={controls}
       dragConstraints={{
@@ -88,7 +98,15 @@ export default function ProductBottomSheet({ children }) {
       }}
       dragElastic={0.1}
       dragMomentum={true}
+      onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
+      onScroll={handleSheetScroll}
+      ref={sheetRef}
+      onPointerDown={(event) => {
+        if (sheetRef.current.scrollTop === 0 && isOpen) {
+          controls.start(event);
+        }
+      }}
     >
       <div
         className={cls.handle}
@@ -99,13 +117,7 @@ export default function ProductBottomSheet({ children }) {
         <div className={cls.line} />
       </div>
 
-      <div
-        className={cls.content}
-        ref={contentRef}
-        onScroll={handleContentScroll}
-      >
-        {children}
-      </div>
+      <div className={cls.content}>{children}</div>
     </motion.div>
   );
 }
