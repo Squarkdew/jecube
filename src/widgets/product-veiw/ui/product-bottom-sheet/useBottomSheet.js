@@ -4,7 +4,7 @@ import { useRef, useCallback, useEffect, useState } from "react";
 const OPEN_TRANSITION = "transform 0.4s cubic-bezier(0.32, 0.72, 0, 1)";
 const CLOSE_TRANSITION = "transform 0.6s cubic-bezier(0.32, 0.72, 0, 1)";
 const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
-const FLICK_VELOCITY = 0.8; // px/ms — резкий свайп решает исход сам
+const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
 
 export function useBottomSheet({ peekHeight }) {
   const sheetRef = useRef(null);
