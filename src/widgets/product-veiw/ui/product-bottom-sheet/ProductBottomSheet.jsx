@@ -14,7 +14,7 @@ export default function ProductBottomSheet({ children }) {
     <div ref={sheetRef} className={cls.sheet} data-open={isOpen}>
       <div
         ref={scrollRef}
-        className={cls.scroll}
+        className={`${cls.scroll} ${!isOpen ? cls.scrollLocked : ""}`}
         onPointerDown={handlers.onContentPointerDown}
       >
         <div

@@ -36,6 +36,10 @@
   touch-action: pan-y;
 }
 
+.scrollLocked {
+  overflow-y: hidden;
+}
+
 .content {
   padding-bottom: 24px;
 }
