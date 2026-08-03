@@ -1,8 +1,8 @@
 // useBottomSheet.js
 import { useRef, useCallback, useEffect, useState } from "react";
 
-const OPEN_TRANSITION = "transform 1s cubic-bezier(0.32, 0.72, 0, 1)";
-const CLOSE_TRANSITION = "transform 1s cubic-bezier(0.32, 0.72, 0, 1)";
+const OPEN_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
+const CLOSE_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
 const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
 const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
 
@@ -78,7 +78,7 @@ export function useBottomSheet({ peekHeight }) {
       // контент ещё не решил, скроллить или тащить шторку
       if (s.mode === "content-pending") {
         const atTop = (scrollRef.current?.scrollTop ?? 0) <= 0;
-        if (dy <= 0 || !atTop) return; // обычный скролл — не мешаем браузеру
+        if (dy <= 0 || !atTop) return; // тянет вверх или уже успел проскроллить — это скролл, не мешаем
         s.mode = "dragging";
         s.startTranslate = 0;
       }
@@ -127,9 +127,13 @@ export function useBottomSheet({ peekHeight }) {
   };
 
   const onContentPointerDown = (e) => {
-    if (!isOpen) return; // когда свёрнуто, тянуть можно только за ручку
+    const atTop = (scrollRef.current?.scrollTop ?? 0) <= 0;
+
+    // тащить контент можно только когда шторка открыта и докручена до верха
+    if (!isOpen || !atTop) return;
+
     drag.current = {
-      mode: "content-pending",
+      mode: "content-pending", // решение (drag / scroll) примем на первом move
       startY: e.clientY,
       startTranslate: 0,
       lastY: e.clientY,
