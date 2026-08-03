@@ -1,16 +1,62 @@
 .main {
   margin-bottom: 32px;
-  padding: 8px 3.125vw 12px;
+  padding: 8px 24px 12px;
   font-family: "Sora", serif;
   position: sticky;
   top: 88px;
   background-color: #fafafa;
   z-index: 20;
 
+  .leftArrow,
+  .rightArrow {
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    display: flex;
+    height: 50px;
+    padding: 0 0 5px;
+    align-items: center;
+
+    transform: translateY(-50%);
+    z-index: 100;
+    border: none;
+    outline: none;
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .leftArrow {
+    justify-content: flex-start;
+    left: 8px;
+    background: linear-gradient(to left, transparent, #fafafa 60%);
+  }
+
+  .rightArrow {
+    justify-content: flex-end;
+    right: 8px;
+    background: linear-gradient(to right, transparent, #fafafa 60%);
+
+    cursor: pointer;
+  }
+  .scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   .types {
+    width: max-content;
+    white-space: nowrap;
     display: flex;
     justify-content: flex-start;
     gap: 16px;
+    position: relative;
 
     .navlink {
       font-size: 14px;
@@ -20,6 +66,7 @@
       color: #707070;
       border-radius: 7px;
       text-transform: capitalize;
+      outline: none;
     }
 
     .active {
@@ -31,8 +78,17 @@
       bottom: 13px;
       height: 2px;
       background: #000;
+      bottom: 1px;
 
       transition: left 0.35s ease, width 0.35s ease;
     }
+  }
+}
+
+@media (max-width: 1024px) {
+  .main {
+    top: 56px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }

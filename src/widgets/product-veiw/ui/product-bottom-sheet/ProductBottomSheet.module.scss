@@ -12,6 +12,7 @@
   z-index: 20;
 
   overflow: auto;
+  touch-action: none;
 }
 
 .handle {
@@ -31,4 +32,10 @@
   background: #999;
 
   border-radius: 20px;
+}
+
+.content {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }

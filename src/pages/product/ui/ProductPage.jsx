@@ -1,13 +1,10 @@
-import { getProductBySlug } from "@/entities/product/model/product.api";
-import ErrorPage from "@/pages/error-page/ui/ErrorPage";
-import Loading from "@/shared/ui/loading/Loading";
 import ProductView from "@/widgets/product-veiw/ui/ProductView";
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import cls from "./ProductPage.module.scss";
 
 export default function ProductPage() {
   return (
-    <div>
+    <div className={cls.product}>
       <ProductView />
     </div>
   );

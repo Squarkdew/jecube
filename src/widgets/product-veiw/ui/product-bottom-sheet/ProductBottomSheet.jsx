@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -24,6 +24,9 @@ export default function ProductBottomSheet({ children }) {
   const THRESHOLD = DISTANCE * 0.1;
 
   const [isOpen, setIsOpen] = useState(false);
+
+  const contentRef = useRef(null);
+  const [canDrag, setCanDrag] = useState(false);
 
   const snapTo = (position) => {
     animate(y, position, {
@@ -58,6 +61,14 @@ export default function ProductBottomSheet({ children }) {
     }
   };
 
+  const handleContentScroll = () => {
+    const el = contentRef.current;
+
+    if (!el) return;
+
+    setCanDrag(el.scrollTop <= 0);
+  };
+
   return (
     <motion.div
       className={cls.sheet}
@@ -68,7 +79,7 @@ export default function ProductBottomSheet({ children }) {
       initial={{
         y: CLOSED,
       }}
-      drag="y"
+      drag={canDrag ? "y" : false}
       dragListener={false}
       dragControls={controls}
       dragConstraints={{
@@ -88,7 +99,13 @@ export default function ProductBottomSheet({ children }) {
         <div className={cls.line} />
       </div>
 
-      <div className={cls.content}>{children}</div>
+      <div
+        className={cls.content}
+        ref={contentRef}
+        onScroll={handleContentScroll}
+      >
+        {children}
+      </div>
     </motion.div>
   );
 }

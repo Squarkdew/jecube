@@ -2,3 +2,9 @@
   padding-top: 88px;
   min-height: 100vh;
 }
+
+@media (max-width: 1024px) {
+  .content {
+    padding-top: 56px;
+  }
+}
