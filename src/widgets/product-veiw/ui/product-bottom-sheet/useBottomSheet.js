@@ -1,7 +1,8 @@
 // useBottomSheet.js
 import { useRef, useCallback, useEffect, useState } from "react";
 
-const SPRING_TRANSITION = "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1)";
+const OPEN_TRANSITION = "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1)";
+const CLOSE_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
 const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
 const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
 
@@ -29,10 +30,17 @@ export function useBottomSheet({ peekHeight }) {
     return new DOMMatrixReadOnly(getComputedStyle(el).transform).m42;
   };
 
-  const applyTransform = (y, animate) => {
+  const applyTransform = (y, animate, direction = null) => {
     const el = sheetRef.current;
     if (!el) return;
-    el.style.transition = animate ? SPRING_TRANSITION : "none";
+
+    if (!animate) {
+      el.style.transition = "none";
+    } else {
+      el.style.transition =
+        direction === "close" ? CLOSE_TRANSITION : OPEN_TRANSITION;
+    }
+
     el.style.transform = `translate3d(0, ${y}px, 0)`;
   };
 
