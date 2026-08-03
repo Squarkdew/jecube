@@ -1,0 +1,134 @@
+// useBottomSheet.js
+import { useRef, useCallback, useEffect, useState } from "react";
+
+const SPRING_TRANSITION = "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1)";
+const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
+const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
+
+export function useBottomSheet({ peekHeight }) {
+  const sheetRef = useRef(null);
+  const scrollRef = useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const drag = useRef({
+    mode: null,
+    startY: 0,
+    startTranslate: 0,
+    lastY: 0,
+    lastT: 0,
+    velocity: 0,
+  });
+
+  const getMaxTranslate = useCallback(() => {
+    const el = sheetRef.current;
+    return el ? el.getBoundingClientRect().height - peekHeight : 0;
+  }, [peekHeight]);
+
+  const getCurrentTranslate = () => {
+    const el = sheetRef.current;
+    if (!el) return 0;
+    return new DOMMatrixReadOnly(getComputedStyle(el).transform).m42;
+  };
+
+  const applyTransform = (y, animate) => {
+    const el = sheetRef.current;
+    if (!el) return;
+    el.style.transition = animate ? SPRING_TRANSITION : "none";
+    el.style.transform = `translate3d(0, ${y}px, 0)`;
+  };
+
+  const snapTo = useCallback(
+    (open) => {
+      applyTransform(open ? 0 : getMaxTranslate(), true);
+      setIsOpen(open);
+    },
+    [getMaxTranslate]
+  );
+
+  // начальное положение — свёрнуто
+  useEffect(() => {
+    applyTransform(getMaxTranslate(), false);
+  }, [getMaxTranslate]);
+
+  useEffect(() => {
+    const onMove = (e) => {
+      const s = drag.current;
+      if (!s.mode) return;
+
+      const dy = e.clientY - s.startY;
+      const now = performance.now();
+      s.velocity = (e.clientY - s.lastY) / (now - s.lastT || 16);
+      s.lastY = e.clientY;
+      s.lastT = now;
+
+      // контент ещё не решил, скроллить или тащить шторку
+      if (s.mode === "content-pending") {
+        const atTop = (scrollRef.current?.scrollTop ?? 0) <= 0;
+        if (dy <= 0 || !atTop) return; // обычный скролл — не мешаем браузеру
+        s.mode = "dragging";
+        s.startTranslate = 0;
+      }
+
+      if (s.mode !== "dragging") return;
+
+      e.preventDefault(); // важно: только когда реально тащим шторку
+      const max = getMaxTranslate();
+      const next = Math.max(0, Math.min(max, s.startTranslate + dy));
+      applyTransform(next, false);
+    };
+
+    const onUp = () => {
+      const s = drag.current;
+      if (s.mode === "dragging") {
+        const max = getMaxTranslate();
+        const current = getCurrentTranslate();
+        const fast = Math.abs(s.velocity) > FLICK_VELOCITY;
+        const open = fast
+          ? s.velocity < 0
+          : current < max * (1 - OPEN_RATIO_THRESHOLD);
+        snapTo(open);
+      }
+      drag.current.mode = null;
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, [getMaxTranslate, snapTo]);
+
+  const onHandlePointerDown = (e) => {
+    drag.current = {
+      mode: "dragging",
+      startY: e.clientY,
+      startTranslate: isOpen ? 0 : getMaxTranslate(),
+      lastY: e.clientY,
+      lastT: performance.now(),
+      velocity: 0,
+    };
+  };
+
+  const onContentPointerDown = (e) => {
+    if (!isOpen) return; // когда свёрнуто, тянуть можно только за ручку
+    drag.current = {
+      mode: "content-pending",
+      startY: e.clientY,
+      startTranslate: 0,
+      lastY: e.clientY,
+      lastT: performance.now(),
+      velocity: 0,
+    };
+  };
+
+  return {
+    sheetRef,
+    scrollRef,
+    isOpen,
+    open: () => snapTo(true),
+    close: () => snapTo(false),
+    handlers: { onHandlePointerDown, onContentPointerDown },
+  };
+}
