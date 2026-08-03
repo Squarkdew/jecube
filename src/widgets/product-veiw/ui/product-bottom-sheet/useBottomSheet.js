@@ -1,10 +1,10 @@
 // useBottomSheet.js
 import { useRef, useCallback, useEffect, useState } from "react";
 
-const OPEN_TRANSITION = "transform 0.35s cubic-bezier(0.32, 0.72, 0, 1)";
-const CLOSE_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
+const OPEN_TRANSITION = "transform 0.4s cubic-bezier(0.32, 0.72, 0, 1)";
+const CLOSE_TRANSITION = "transform 0.6s cubic-bezier(0.32, 0.72, 0, 1)";
 const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
-const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
+const FLICK_VELOCITY = 0.8; // px/ms — резкий свайп решает исход сам
 
 export function useBottomSheet({ peekHeight }) {
   const sheetRef = useRef(null);
@@ -43,15 +43,22 @@ export function useBottomSheet({ peekHeight }) {
 
     el.style.transform = `translate3d(0, ${y}px, 0)`;
   };
-
   const snapTo = useCallback(
     (open) => {
-      applyTransform(open ? 0 : getMaxTranslate(), true);
+      applyTransform(
+        open ? 0 : getMaxTranslate(),
+        true,
+        open ? "open" : "close"
+      );
+
       setIsOpen(open);
+
+      if (scrollRef.current) {
+        scrollRef.current.style.overflowY = open ? "auto" : "hidden";
+      }
     },
     [getMaxTranslate]
   );
-
   // начальное положение — свёрнуто
   useEffect(() => {
     applyTransform(getMaxTranslate(), false);
