@@ -15,11 +15,14 @@
 
 .handle {
   flex: 0 0 auto;
+  position: absolute;
+  width: 100%;
   display: flex;
   justify-content: center;
-  padding: 18px 0;
+  padding: 18px 0 98px;
   touch-action: none; // ручка никогда не отдаёт жест браузеру
   cursor: grab;
+  z-index: 1;
 }
 
 .line {
@@ -34,6 +37,7 @@
   overflow-y: auto;
   overscroll-behavior-y: contain; // не даём растяжению уйти дальше в body
   touch-action: pan-y;
+  position: relative;
 }
 
 .scrollLocked {
@@ -41,5 +45,5 @@
 }
 
 .content {
-  padding-bottom: 24px;
+  margin-top: 40px;
 }
