@@ -1,48 +1,45 @@
-import { useState } from "react";
+import { create } from "zustand";
 
-export function useMenuNavigation() {
-  const [screen, setScreen] = useState("categories");
+export const useMenuNavigation = create((set) => ({
+  screen: "categories",
+  category: null,
+  gender: null,
 
-  const [category, setCategory] = useState(null);
+  openCategory: (category) =>
+    set({
+      category,
+      screen: "gender",
+    }),
 
-  const [gender, setGender] = useState(null);
+  openGender: (gender) =>
+    set({
+      gender,
+      screen: "types",
+    }),
 
-  const openCategory = (category) => {
-    setCategory(category);
-    setScreen("gender");
-  };
+  back: () =>
+    set((state) => {
+      if (state.screen === "types") {
+        return {
+          gender: null,
+          screen: "gender",
+        };
+      }
 
-  const openGender = (gender) => {
-    setGender(gender);
-    setScreen("types");
-  };
+      if (state.screen === "gender") {
+        return {
+          category: null,
+          screen: "categories",
+        };
+      }
 
-  const back = () => {
-    if (screen === "types") {
-      setGender(null);
-      setScreen("gender");
-      return;
-    }
+      return {};
+    }),
 
-    if (screen === "gender") {
-      setCategory(null);
-      setScreen("categories");
-    }
-  };
-
-  const reset = () => {
-    setCategory(null);
-    setGender(null);
-    setScreen("categories");
-  };
-
-  return {
-    screen,
-    category,
-    gender,
-    openCategory,
-    openGender,
-    back,
-    reset,
-  };
-}
+  reset: () =>
+    set({
+      category: null,
+      gender: null,
+      screen: "categories",
+    }),
+}));

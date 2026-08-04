@@ -3,6 +3,7 @@ import cls from "./Header.module.scss";
 import { Handbag, Heart, TextAlignJustify, UserRound, X } from "lucide-react";
 import { useAuthStore } from "@/features/auth/model/useAuthStore";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
+import { useMenuNavigation } from "@/widgets/navigation-menu/model/useNavigation";
 
 export default function Header({
   transparent = false,
@@ -12,6 +13,12 @@ export default function Header({
   const [scrolled, setScrolled] = useState(false);
 
   const isMobile = useIsMobile();
+  const navigation = useMenuNavigation();
+
+  const handleClose = () => {
+    navigation.reset();
+    setIsMobileOpen(!isMobileOpen);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,10 +39,7 @@ export default function Header({
   return (
     <header className={`${cls.header} ${isScrolled ? cls.scrolled : ""}`}>
       <div className={cls.left}>
-        <div
-          className={cls.burgerIcon}
-          onClick={() => setIsMobileOpen(!isMobileOpen)}
-        >
+        <div className={cls.burgerIcon} onClick={handleClose}>
           {isMobile && isMobileOpen ? (
             <X size={22} strokeWidth={1.5} />
           ) : (
