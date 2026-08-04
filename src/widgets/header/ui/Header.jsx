@@ -36,7 +36,11 @@ export default function Header({
           className={cls.burgerIcon}
           onClick={() => setIsMobileOpen(!isMobileOpen)}
         >
-          {isMobile && isMobileOpen ? <X /> : <TextAlignJustify />}
+          {isMobile && isMobileOpen ? (
+            <X size={22} strokeWidth={1.5} />
+          ) : (
+            <TextAlignJustify size={18} width={22} />
+          )}
           <span>MENU</span>
         </div>
       </div>

@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react";
-
 import cls from "./Style.module.scss";
 import AnimatedMenuList from "../AnimatedMenuList/AnimatedMenuList";
 import { useNavigate } from "react-router-dom";
+import { ChevronRight } from "lucide-react";
 
-export default function ProductTypesScreen({ category, gender, onClose }) {
+export default function ProductTypesScreen({
+  category,
+  gender,
+  handleClose,
+  isMobile,
+}) {
   const navigate = useNavigate();
   const types = [
     {
@@ -17,7 +21,7 @@ export default function ProductTypesScreen({ category, gender, onClose }) {
 
   const handleClick = (type) => {
     navigate(`/${gender}/${category.slug}/${type.slug}`);
-    onClose();
+    handleClose();
   };
 
   return (
@@ -26,6 +30,7 @@ export default function ProductTypesScreen({ category, gender, onClose }) {
       renderItem={(item) => (
         <button className={cls.itemButton} onClick={() => handleClick(item)}>
           <span>{item.name}</span>
+          {isMobile ? <ChevronRight strokeWidth={1.5} /> : null}
         </button>
       )}
     />

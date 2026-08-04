@@ -1,11 +1,11 @@
 .header {
-  height: 88px;
+  height: 80px;
 
   display: flex;
 
   align-items: center;
 
-  padding: 0 50px;
+  padding: 0 32px;
 
   flex-shrink: 0;
 }
@@ -22,10 +22,22 @@
   font-size: 15px;
   font-weight: 400;
   color: #191b1c;
+  position: relative;
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 40px;
+    width: calc(100% + 8px);
+    min-width: 40px;
   }
 }
 

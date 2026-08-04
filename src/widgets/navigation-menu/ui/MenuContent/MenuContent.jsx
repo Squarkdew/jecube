@@ -6,8 +6,9 @@ import cls from "./MenuContent.module.scss";
 import Loading from "@/shared/ui/loading/Loading";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronLeft } from "lucide-react";
+import { useIsMobile } from "@/shared/hooks/useIsMobile";
 
-export default function MenuContent({ navigation, open, onClose }) {
+export default function MenuContent({ navigation, open, handleClose }) {
   const {
     screen,
     category,
@@ -19,6 +20,9 @@ export default function MenuContent({ navigation, open, onClose }) {
   } = navigation;
 
   const isMain = screen === "categories";
+
+  const isMobile = useIsMobile();
+  console.log(isMobile);
 
   const getTitle = () => {
     if (screen === "gender") {
@@ -83,18 +87,24 @@ export default function MenuContent({ navigation, open, onClose }) {
           open={open}
           onSelect={openCategory}
           categories={categories}
+          isMobile={isMobile}
         />
       )}
 
       {screen === "gender" && (
-        <GenderScreen category={category} onSelect={openGender} />
+        <GenderScreen
+          category={category}
+          onSelect={openGender}
+          isMobile={isMobile}
+        />
       )}
 
       {screen === "types" && (
         <ProductTypesScreen
           category={category}
           gender={gender}
-          onClose={onClose}
+          handleClose={handleClose}
+          isMobile={isMobile}
         />
       )}
     </div>

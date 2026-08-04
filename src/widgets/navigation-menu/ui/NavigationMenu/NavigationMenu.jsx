@@ -20,12 +20,12 @@ export default function NavigationMenu({ open, onClose }) {
       />
 
       <aside className={`${cls.menu} ${open ? cls.open : ""}`}>
-        <MenuHeader navigation={navigation} onClose={handleClose} />
+        <MenuHeader handleClose={handleClose} />
 
         <MenuContent
           navigation={navigation}
           open={open}
-          onClose={handleClose}
+          handleClose={handleClose}
         />
       </aside>
     </>

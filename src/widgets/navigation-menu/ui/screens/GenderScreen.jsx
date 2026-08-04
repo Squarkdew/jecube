@@ -1,7 +1,8 @@
+import { ChevronRight } from "lucide-react";
 import AnimatedMenuList from "../AnimatedMenuList/AnimatedMenuList";
 import cls from "./Style.module.scss";
 
-export default function GenderScreen({ category, onSelect }) {
+export default function GenderScreen({ category, onSelect, isMobile }) {
   const genders = [
     {
       id: "women",
@@ -25,6 +26,7 @@ export default function GenderScreen({ category, onSelect }) {
             onClick={() => onSelect(item.value)}
           >
             <span>{item.name}</span>
+            {isMobile ? <ChevronRight strokeWidth={1.5} /> : null}
           </button>
         )}
       />
