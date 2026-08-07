@@ -6,10 +6,7 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
-.loader {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.middle {
   height: calc(100vh - 282px);
   width: 100%;
 }

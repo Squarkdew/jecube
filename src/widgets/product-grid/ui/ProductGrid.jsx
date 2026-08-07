@@ -6,7 +6,7 @@ import ProductEmpty from "@/widgets/product-empty/ui/ProductEmpty";
 export function ProductGrid({ products, productLoading, onResent }) {
   if (productLoading)
     return (
-      <div className={cls.loader}>
+      <div className={cls.middle}>
         <Loading size="32px" />
       </div>
     );

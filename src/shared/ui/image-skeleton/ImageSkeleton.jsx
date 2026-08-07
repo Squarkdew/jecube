@@ -1,28 +1,35 @@
 import { useState } from "react";
 import cls from "./ImageSkeleton.module.scss";
+import { cdn } from "@/shared/lib/image/cdn";
 
-export default function ImageSkeleton({
-  src,
-  srcSet,
-  alt,
-  className,
-  ...props
-}) {
-  const [loaded, setLoaded] = useState(false);
+export default function ImageSkeleton({ url, alt, className, ...props }) {
+  const [loaded, setLoaded] = useState(() => {
+    const img = new Image();
+    img.src = cdn(url, 1000);
+
+    return img.complete;
+  });
 
   return (
     <div className={cls.wrapper}>
-      <div className={`${cls.skeleton} ${loaded ? cls.hide : ""}`}>
-        <span className={cls.logo}>JE CUBE</span>
-      </div>
+      {!loaded && (
+        <div className={cls.skeleton}>
+          <span className={cls.logo}>JE CUBE</span>
+        </div>
+      )}
 
       <img
-        src={src}
-        srcSet={srcSet}
+        src={cdn(url, 1000)}
+        srcSet={`
+            ${cdn(url, 200)} 200w,
+            ${cdn(url, 400)} 400w,
+            ${cdn(url, 800)} 800w,
+            ${cdn(url, 1200)} 1200w,
+            ${cdn(url, 1600)} 1600w
+                `}
         alt={alt}
         className={className}
         onLoad={() => {
-          console.log("loaded", src);
           setLoaded(true);
         }}
         {...props}

@@ -67,7 +67,7 @@ export default function MenuContent({ navigation, open, handleClose }) {
   }
 
   if (loading) {
-    return <Loading />;
+    return <Loading size="30px" />;
   }
 
   return (
