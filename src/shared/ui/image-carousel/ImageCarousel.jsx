@@ -7,7 +7,7 @@ import { cdn } from "@/shared/lib/image/cdn";
 
 export default function ImageCarousel({
   images = [],
-  altFallback = "Image",
+  altFallback = "JE CUBE",
   className = "",
   showArrowsOnHover = true,
   resetKey,
@@ -135,7 +135,10 @@ export default function ImageCarousel({
           <div
             type="button"
             className={`${cls.arrow} ${cls.left}`}
-            onClick={scrollPrev}
+            onClick={(e) => {
+              e.stopPropagation();
+              scrollPrev();
+            }}
             aria-label="Previous image"
           >
             <FaChevronLeft />
@@ -143,7 +146,10 @@ export default function ImageCarousel({
           <div
             type="button"
             className={`${cls.arrow} ${cls.right}`}
-            onClick={scrollNext}
+            onClick={(e) => {
+              e.stopPropagation();
+              scrollNext();
+            }}
             aria-label="Next image"
           >
             <FaChevronRight />

@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  min-height: calc(100vh - 282px);
+  height: 100%;
   gap: 16px;
 
   grid-template-columns: repeat(4, 1fr);

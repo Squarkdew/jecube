@@ -59,7 +59,12 @@ export function CatalogPage() {
     loadCategory();
   }, [category]);
 
-  if (categoryLoading) return <Loading size="40px" />;
+  if (categoryLoading)
+    return (
+      <div className={cls.loading}>
+        <Loading size="40px" />;
+      </div>
+    );
 
   if (error) return <ErrorPage status={error.status} />;
 

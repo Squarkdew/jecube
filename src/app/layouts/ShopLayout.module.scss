@@ -1,6 +1,13 @@
 .content {
+  min-height: 100dvh;
   padding-top: 80px;
-  min-height: 100vh;
+  .wrapper {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 @media (max-width: 1024px) {

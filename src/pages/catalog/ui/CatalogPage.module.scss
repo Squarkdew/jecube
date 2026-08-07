@@ -1,7 +1,8 @@
 .main {
+  height: 100%;
   .grid {
     position: relative;
-    min-height: calc(100vh - 282px);
+    min-height: calc(100vh - 237.5px);
     display: flex;
     margin: 32px 16px 0px;
   }
@@ -9,13 +10,18 @@
   .title {
     padding: 0 24px;
     text-transform: capitalize;
+    margin-top: 40px;
 
     h1 {
-      margin: 32px 0px 16px;
+      margin: 0px 0px 16px;
       font-size: 32px;
       font-weight: 300;
     }
   }
+}
+
+.loading {
+  height: calc(100dvh - 80px);
 }
 
 @media (max-width: 1024px) {
