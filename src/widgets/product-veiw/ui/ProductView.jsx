@@ -13,9 +13,19 @@ export default function ProductView() {
 
   const isMobile = useIsMobile();
 
-  if (loading) return <Loading />;
+  if (loading)
+    return (
+      <div className={cls.middle}>
+        <Loading size="40px" />
+      </div>
+    );
 
-  if (error) return <ErrorPage status={error.status} />;
+  if (error)
+    return (
+      <div className={cls.middle}>
+        <ErrorPage status={error.status} />
+      </div>
+    );
 
   return isMobile ? (
     <ProductMobile product={product} selectedVariant={selectedVariant} />

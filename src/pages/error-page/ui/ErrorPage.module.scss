@@ -2,7 +2,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100%;
+  height: calc(100dvh - 80px);
   background-color: transparent;
   padding: 12px;
 }
@@ -26,4 +26,10 @@
   font-size: 1rem;
   margin-top: 0.5rem;
   color: #7f8c8d;
+}
+
+@media (max-width: 1024px) {
+  .wrapper {
+    height: calc(100dvh - 56px);
+  }
 }

@@ -61,7 +61,7 @@ export function CatalogPage() {
 
   if (categoryLoading)
     return (
-      <div className={cls.loading}>
+      <div className={cls.middle}>
         <Loading size="40px" />;
       </div>
     );

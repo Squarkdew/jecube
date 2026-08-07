@@ -2,7 +2,7 @@
   height: 100%;
   .grid {
     position: relative;
-    min-height: calc(100vh - 237.5px);
+    min-height: calc(100vh - 260.5px);
     display: flex;
     margin: 32px 16px 0px;
   }
@@ -20,12 +20,15 @@
   }
 }
 
-.loading {
+.middle {
   height: calc(100dvh - 80px);
 }
 
 @media (max-width: 1024px) {
   .title {
     padding: 0 16px !important;
+  }
+  .middle {
+    height: calc(100dvh - 56px);
   }
 }

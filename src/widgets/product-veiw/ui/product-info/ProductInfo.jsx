@@ -33,7 +33,7 @@ export default function ProductInfo({ product, selectedVariant }) {
                     className={cls.rounded}
                     style={{
                       border:
-                        el.sku === selectedVariant.sku ? "1px solid #000" : "",
+                        el.sku === selectedVariant?.sku ? "1px solid #000" : "",
                     }}
                     onClick={() =>
                       navigate(`/products/${product.slug}/${el.sku}`)

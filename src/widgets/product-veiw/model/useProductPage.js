@@ -39,6 +39,14 @@ export function useProductPage() {
     (variant) => variant.sku === variantSku
   );
 
+  useEffect(() => {
+    if (!product || !variantSku) return;
+
+    if (!selectedVariant) {
+      setError({ status: 404 });
+    }
+  }, [variantSku, product, selectedVariant]);
+
   return {
     product,
     selectedVariant,
