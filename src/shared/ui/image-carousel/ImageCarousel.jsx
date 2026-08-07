@@ -4,6 +4,7 @@ import cls from "./ImageCarousel.module.scss";
 import { useCoarsePointer } from "@/shared/lib/useCoarsePointer";
 import { FaChevronRight, FaChevronLeft } from "react-icons/fa";
 import { cdn } from "@/shared/lib/image/cdn";
+import ImageSkeleton from "../image-skeleton/ImageSkeleton";
 
 export default function ImageCarousel({
   images = [],
@@ -98,7 +99,7 @@ export default function ImageCarousel({
         <div className={cls.container}>
           {slides.map((s) => (
             <div className={cls.slide} key={s.id}>
-              <img
+              <ImageSkeleton
                 className={cls.image}
                 src={cdn(s.url, 800)}
                 srcSet={`

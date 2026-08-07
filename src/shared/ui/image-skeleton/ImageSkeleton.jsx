@@ -1,23 +1,32 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import cls from "./ImageSkeleton.module.scss";
-import { Skeleton } from "@mui/material";
 
-export default function ImageSkeleton(props) {
+export default function ImageSkeleton({
+  src,
+  srcSet,
+  alt,
+  className,
+  ...props
+}) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <div className={cls.wrapper}>
-      {!loaded ? (
-        <div className={cls.loader}>
-          <h1 className={cls.logo}>JE CUBE</h1>
-        </div>
-      ) : (
-        <img
-          {...props}
-          className={props.className ?? ""}
-          onLoad={() => setLoaded(true)}
-        />
-      )}
+      <div className={`${cls.skeleton} ${loaded ? cls.hide : ""}`}>
+        <span className={cls.logo}>JE CUBE</span>
+      </div>
+
+      <img
+        src={src}
+        srcSet={srcSet}
+        alt={alt}
+        className={className}
+        onLoad={() => {
+          console.log("loaded", src);
+          setLoaded(true);
+        }}
+        {...props}
+      />
     </div>
   );
 }
