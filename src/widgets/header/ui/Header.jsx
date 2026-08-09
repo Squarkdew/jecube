@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
 import cls from "./Header.module.scss";
-import { Handbag, Heart, TextAlignJustify, UserRound, X } from "lucide-react";
+import {
+  Handbag,
+  Heart,
+  Search,
+  TextAlignJustify,
+  UserRound,
+  X,
+} from "lucide-react";
 import { useAuthStore } from "@/features/auth/model/useAuthStore";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import { useMenuNavigation } from "@/widgets/navigation-menu/model/useNavigation";
@@ -41,11 +48,25 @@ export default function Header({
       <div className={cls.left}>
         <div className={cls.burgerIcon} onClick={handleClose}>
           {isMobile && isMobileOpen ? (
-            <X size={22} strokeWidth={1.5} />
+            <a>
+              <X size={22} strokeWidth={1.5} />
+            </a>
           ) : (
-            <TextAlignJustify size={18} width={22} />
+            <a>
+              <TextAlignJustify size={18} />
+            </a>
           )}
-          <span>MENU</span>
+          <span>Menu</span>
+        </div>
+        <div
+          className={`${cls.searchIcon} ${
+            isMobile && isMobileOpen ? cls.hide : ""
+          }`}
+        >
+          <a>
+            <Search size={18} strokeWidth={1.75} />
+          </a>
+          <span>Search</span>
         </div>
       </div>
       <div className={cls.logo}>

@@ -5,7 +5,7 @@ import ProductTypesScreen from "../screens/ProductTypesScreen";
 import cls from "./MenuContent.module.scss";
 import Loading from "@/shared/ui/loading/Loading";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ChevronLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, Search } from "lucide-react";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
 
 export default function MenuContent({ navigation, open, handleClose }) {
@@ -71,6 +71,17 @@ export default function MenuContent({ navigation, open, handleClose }) {
 
   return (
     <div className={cls.content}>
+      {isMobile && (
+        <div className={`${cls.search} ${open ? cls.open : ""}`}>
+          <div className={cls.searchBtn}>
+            <div className={cls.searchIcon}>
+              <Search size={20} />
+            </div>
+            <div className={cls.searchText}>Search Bags</div>
+          </div>
+        </div>
+      )}
+
       {!isMain && (
         <div className={cls.back}>
           <button className={cls.button} onClick={back}>
