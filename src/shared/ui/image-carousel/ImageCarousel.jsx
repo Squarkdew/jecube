@@ -100,8 +100,9 @@ export default function ImageCarousel({
           {slides.map((s) => (
             <div className={cls.slide} key={s.id}>
               <ImageSkeleton
-                url={s.url}
                 className={cls.image}
+                // src={s.url}
+                url={s.url}
                 alt={altFallback}
                 loading="eager"
                 draggable={false}

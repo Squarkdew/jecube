@@ -22,7 +22,6 @@ export default function MenuContent({ navigation, open, handleClose }) {
   const isMain = screen === "categories";
 
   const isMobile = useIsMobile();
-  console.log(isMobile);
 
   const getTitle = () => {
     if (screen === "gender") {
