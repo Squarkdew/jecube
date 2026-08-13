@@ -109,6 +109,7 @@
     .interactions {
       .switcher {
         padding: 24px 0px 16px;
+        transition: transform 0.5s ease, opacity 0.3s ease;
 
         .selectedColor {
           display: flex;
@@ -153,6 +154,10 @@
             }
           }
         }
+      }
+      .isOpen {
+        transform: translateY(20px);
+        opacity: 0;
       }
 
       .addButton {
@@ -249,12 +254,12 @@
     padding: 0 16px;
     display: block;
 
-    .info {
-      .interactions {
-        .switcher {
-          display: none;
-        }
-      }
-    }
+    // .info {
+    //   .interactions {
+    //     .switcher {
+    //       display: none;
+    //     }
+    //   }
+    // }
   }
 }

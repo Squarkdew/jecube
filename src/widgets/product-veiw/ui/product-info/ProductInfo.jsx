@@ -67,7 +67,7 @@ export default function ProductInfo({ product, selectedVariant, isOpen }) {
           )}
         </div>
         <div className={cls.interactions}>
-          <div className={cls.switcher}>
+          <div className={`${cls.switcher} ${!isOpen ? cls.isOpen : ""}`}>
             <div className={cls.selectedColor}>
               <div>COLOR:</div>
               <span>{selectedVariant?.color.name}</span>
