@@ -1,8 +1,9 @@
 // useBottomSheet.js
 import { useRef, useCallback, useEffect, useState } from "react";
 
-const OPEN_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
-const CLOSE_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
+const OPEN_TRANSITION = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+
+const CLOSE_TRANSITION = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
 const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
 
 const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
