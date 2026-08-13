@@ -23,7 +23,9 @@ export default function Header({
   const navigation = useMenuNavigation();
 
   const handleClose = () => {
-    navigation.reset();
+    setTimeout(() => {
+      navigation.reset();
+    }, 300);
     setIsMobileOpen(!isMobileOpen);
   };
 
@@ -39,7 +41,22 @@ export default function Header({
     };
   }, []);
 
-  const isScrolled = scrolled || !transparent || isMobileOpen;
+  const [forceScrolled, setForceScrolled] = useState(false);
+
+  useEffect(() => {
+    if (isMobileOpen) {
+      setForceScrolled(true);
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setForceScrolled(false);
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [isMobileOpen]);
+
+  const isScrolled = scrolled || !transparent || forceScrolled;
 
   const user = useAuthStore((state) => state.user);
 

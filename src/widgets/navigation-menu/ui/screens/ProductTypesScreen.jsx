@@ -8,6 +8,7 @@ export default function ProductTypesScreen({
   gender,
   handleClose,
   isMobile,
+  open,
 }) {
   const navigate = useNavigate();
   const types = [
@@ -26,6 +27,7 @@ export default function ProductTypesScreen({
 
   return (
     <AnimatedMenuList
+      open={open}
       items={types}
       renderItem={(item) => (
         <button className={cls.itemButton} onClick={() => handleClick(item)}>

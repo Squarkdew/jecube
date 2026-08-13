@@ -19,14 +19,14 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  padding: 18px 0 98px;
+  padding: 12px 0 100px;
   touch-action: none; // ручка никогда не отдаёт жест браузеру
   cursor: grab;
   z-index: 1;
 }
 
 .line {
-  width: 36px;
+  width: 48px;
   height: 4px;
   border-radius: 2px;
   background: #d0d0d0;
@@ -45,5 +45,5 @@
 }
 
 .content {
-  margin-top: 40px;
+  margin-top: 35px;
 }

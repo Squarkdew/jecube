@@ -10,8 +10,17 @@ export default function ProductMobile({ product, selectedVariant }) {
     <div className={cls.main}>
       <ProductGallery selectedVariant={selectedVariant} />
       <ProductBottomSheet>
-        <ProductInfo product={product} selectedVariant={selectedVariant} />
-        <Footer />
+        {({ isOpen }) => (
+          <>
+            <ProductInfo
+              product={product}
+              isOpen={isOpen}
+              selectedVariant={selectedVariant}
+            />
+
+            <Footer />
+          </>
+        )}
       </ProductBottomSheet>
     </div>
   );

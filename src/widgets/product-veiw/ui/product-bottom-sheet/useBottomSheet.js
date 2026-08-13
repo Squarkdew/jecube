@@ -4,6 +4,7 @@ import { useRef, useCallback, useEffect, useState } from "react";
 const OPEN_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
 const CLOSE_TRANSITION = "transform 0.7s cubic-bezier(0.32, 0.72, 0, 1)";
 const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
+
 const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
 
 export function useBottomSheet({ peekHeight }) {
@@ -97,9 +98,18 @@ export function useBottomSheet({ peekHeight }) {
         const max = getMaxTranslate();
         const current = getCurrentTranslate();
         const fast = Math.abs(s.velocity) > FLICK_VELOCITY;
-        const open = fast
-          ? s.velocity < 0
-          : current < max * (1 - OPEN_RATIO_THRESHOLD);
+        let open;
+        if (fast) {
+          // резкий флик — направление решает всё, без порога
+          open = s.velocity < 0;
+        } else if (s.startOpen) {
+          // начали открытыми: закрыть, если утянули вниз больше чем на 10% от max
+          open = current < max * OPEN_RATIO_THRESHOLD;
+        } else {
+          // начали закрытыми: открыть, если утянули вверх больше чем на 10% от max
+          open = current < max * (1 - OPEN_RATIO_THRESHOLD);
+        }
+
         snapTo(open);
       }
       drag.current.mode = null;
@@ -120,6 +130,7 @@ export function useBottomSheet({ peekHeight }) {
       mode: "dragging",
       startY: e.clientY,
       startTranslate: isOpen ? 0 : getMaxTranslate(),
+      startOpen: isOpen,
       lastY: e.clientY,
       lastT: performance.now(),
       velocity: 0,
@@ -136,6 +147,7 @@ export function useBottomSheet({ peekHeight }) {
       mode: "content-pending", // решение (drag / scroll) примем на первом move
       startY: e.clientY,
       startTranslate: 0,
+      startOpen: true,
       lastY: e.clientY,
       lastT: performance.now(),
       velocity: 0,

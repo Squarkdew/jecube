@@ -1,12 +1,13 @@
-import React from "react";
+import React, { useEffect } from "react";
 import cls from "./ProductInfo.module.scss";
 import { useNavigate } from "react-router-dom";
 import { formatPrice } from "@/shared/lib/formatPrice";
-import { Heart } from "lucide-react";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
+import { useIsMobile } from "@/shared/hooks/useIsMobile";
 
-export default function ProductInfo({ product, selectedVariant }) {
+export default function ProductInfo({ product, selectedVariant, isOpen }) {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   return (
     <div className={cls.main}>
@@ -16,9 +17,44 @@ export default function ProductInfo({ product, selectedVariant }) {
             <h1>{product?.name}</h1>
             <div>{formatPrice(selectedVariant?.price)}</div>
           </div>
-          <div className={cls.likeBtn}>
-            <FavoriteBorderRoundedIcon />
-          </div>
+          {isMobile ? (
+            <div
+              className={`${cls.variantSwitcher} ${isOpen ? cls.isOpen : ""}`}
+            >
+              <div className={cls.colors}>
+                {product?.variants.map((el) => (
+                  <div className={cls.circleSection} key={el.id}>
+                    <div
+                      className={cls.rounded}
+                      style={{
+                        border:
+                          el.sku === selectedVariant?.sku
+                            ? "1px solid #000"
+                            : "",
+                      }}
+                      onClick={() =>
+                        navigate(`/products/${product.slug}/${el.sku}`)
+                      }
+                    >
+                      <div
+                        className={cls.circle}
+                        style={{
+                          backgroundColor: el.color.hex,
+                        }}
+                      ></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className={cls.likeBtn}>
+                <FavoriteBorderRoundedIcon />
+              </div>
+            </div>
+          ) : (
+            <div className={cls.likeBtn}>
+              <FavoriteBorderRoundedIcon />
+            </div>
+          )}
         </div>
         <div className={cls.interactions}>
           <div className={cls.switcher}>

@@ -21,6 +21,66 @@
       justify-content: space-between;
       align-items: center;
 
+      .variantSwitcher {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        .colors {
+          display: flex;
+          align-items: center;
+          margin-left: -8px;
+          margin-top: 10px;
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.35s ease;
+          transform: translateY(0);
+          opacity: 1;
+
+          .circleSection {
+            padding: 8px;
+            cursor: pointer;
+
+            .rounded {
+              padding: 1px;
+              border-radius: 100%;
+              border: 1px solid transparent;
+              transition: border-color 0.2s;
+
+              &:hover {
+                border-color: #000;
+              }
+
+              .circle {
+                border-radius: 100%;
+                width: 24px;
+                height: 24px;
+                border: 1px solid rgb(233 233 233);
+              }
+            }
+          }
+        }
+        .likeBtn {
+          transform: translateY(100%);
+          opacity: 0;
+
+          position: absolute;
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.35s ease;
+        }
+      }
+
+      .isOpen {
+        .colors {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+
+        .likeBtn {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
       .likeBtn {
         height: 40px;
         cursor: pointer;
@@ -188,5 +248,13 @@
     position: relative;
     padding: 0 16px;
     display: block;
+
+    .info {
+      .interactions {
+        .switcher {
+          display: none;
+        }
+      }
+    }
   }
 }

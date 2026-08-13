@@ -72,7 +72,7 @@ export default function MenuContent({ navigation, open, handleClose }) {
   return (
     <div className={cls.content}>
       {isMobile && (
-        <div className={`${cls.search} ${open ? cls.open : ""}`}>
+        <div className={`${cls.search} ${open ? cls.open : ""}`} cl>
           <div className={cls.searchBtn}>
             <div className={cls.searchIcon}>
               <Search size={20} />
@@ -83,7 +83,7 @@ export default function MenuContent({ navigation, open, handleClose }) {
       )}
 
       {!isMain && (
-        <div className={cls.back}>
+        <div className={`${cls.back} ${!open ? cls.close : ""}`}>
           <button className={cls.button} onClick={back}>
             <ChevronLeft strokeWidth={1.5} />
 
@@ -103,6 +103,7 @@ export default function MenuContent({ navigation, open, handleClose }) {
 
       {screen === "gender" && (
         <GenderScreen
+          open={open}
           category={category}
           onSelect={openGender}
           isMobile={isMobile}
@@ -111,6 +112,7 @@ export default function MenuContent({ navigation, open, handleClose }) {
 
       {screen === "types" && (
         <ProductTypesScreen
+          open={open}
           category={category}
           gender={gender}
           handleClose={handleClose}

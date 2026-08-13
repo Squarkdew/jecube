@@ -23,7 +23,7 @@ export default function ProductBottomSheet({ children }) {
         >
           <div className={cls.line} />
         </div>
-        <div className={cls.content}>{children}</div>
+        <div className={cls.content}>{children({ isOpen })}</div>
       </div>
     </div>
   );
