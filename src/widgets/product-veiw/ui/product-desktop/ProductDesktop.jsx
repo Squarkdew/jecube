@@ -4,13 +4,17 @@ import ProductInfo from "../product-info/ProductInfo";
 import cls from "./ProductDesktop.module.scss";
 import Footer from "@/widgets/footer/ui/Footer";
 
-export default function ProductDesktop({ product, selectedVariant }) {
+export default function ProductDesktop({ product, selectedVariant, loading }) {
   return (
     <div className={cls.main}>
       <div className={cls.desktop}>
-        <ProductGallery selectedVariant={selectedVariant} />
+        <ProductGallery selectedVariant={selectedVariant} loading={loading} />
 
-        <ProductInfo product={product} selectedVariant={selectedVariant} />
+        <ProductInfo
+          product={product}
+          selectedVariant={selectedVariant}
+          loading={loading}
+        />
       </div>
 
       <Footer />

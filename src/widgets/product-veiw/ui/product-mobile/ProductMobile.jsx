@@ -5,14 +5,15 @@ import ProductInfo from "../product-info/ProductInfo";
 import Footer from "@/widgets/footer/ui/Footer";
 import cls from "./ProductMobile.module.scss";
 
-export default function ProductMobile({ product, selectedVariant }) {
+export default function ProductMobile({ product, selectedVariant, loading }) {
   return (
     <div className={cls.main}>
-      <ProductGallery selectedVariant={selectedVariant} />
+      <ProductGallery selectedVariant={selectedVariant} loading={loading} />
       <ProductBottomSheet>
         {({ isOpen }) => (
           <>
             <ProductInfo
+              loading={loading}
               product={product}
               isOpen={isOpen}
               selectedVariant={selectedVariant}

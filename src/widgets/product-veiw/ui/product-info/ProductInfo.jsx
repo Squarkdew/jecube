@@ -4,14 +4,18 @@ import { useNavigate } from "react-router-dom";
 import { formatPrice } from "@/shared/lib/formatPrice";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
+import Skeleton from "@/shared/ui/skeleton/Skeleton";
 
-export default function ProductInfo({ product, selectedVariant, isOpen }) {
+export default function ProductInfo({
+  loading,
+  product,
+  selectedVariant,
+  isOpen,
+}) {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
 
-  const visibleVariants = product?.variants?.slice(0, 2) || [];
   const remainingCount = Math.max((product?.variants?.length || 0) - 2, 0);
-
   return (
     <div className={cls.main}>
       <div className={cls.info}>
@@ -19,11 +23,16 @@ export default function ProductInfo({ product, selectedVariant, isOpen }) {
           className={cls.general}
           style={{ alignItems: isOpen ? "start" : "center" }}
         >
-          <div>
-            <h1>{product?.name}</h1>
-            <div>{formatPrice(selectedVariant?.price)}</div>
+          <div className={cls.mainInfo}>
+            <div className={cls.title}>
+              {loading ? <Skeleton /> : product?.name}
+            </div>
+
+            <div className={cls.price}>
+              {loading ? <Skeleton /> : formatPrice(selectedVariant?.price)}
+            </div>
           </div>
-          {isMobile ? (
+          {loading ? null : isMobile ? (
             <div
               className={`${cls.variantSwitcher} ${isOpen ? cls.isOpen : ""}`}
             >
@@ -67,43 +76,61 @@ export default function ProductInfo({ product, selectedVariant, isOpen }) {
           )}
         </div>
         <div className={cls.interactions}>
-          <div className={`${cls.switcher} ${!isOpen ? cls.isOpen : ""}`}>
-            <div className={cls.selectedColor}>
-              <div>COLOR:</div>
-              <span>{selectedVariant?.color.name}</span>
-            </div>
-            <div className={cls.colors}>
-              {product?.variants.map((el) => (
-                <div className={cls.circleSection} key={el.id}>
-                  <div
-                    className={cls.rounded}
-                    style={{
-                      border:
-                        el.sku === selectedVariant?.sku ? "1px solid #000" : "",
-                    }}
-                    onClick={() =>
-                      navigate(`/products/${product.slug}/${el.sku}`)
-                    }
-                  >
-                    <div
-                      className={cls.circle}
-                      style={{
-                        backgroundColor: el.color.hex,
-                      }}
-                    ></div>
-                  </div>
+          <div
+            className={`${cls.switcher} ${
+              !isOpen && isMobile ? cls.isOpen : ""
+            }`}
+          >
+            {loading ? (
+              <Skeleton />
+            ) : (
+              <>
+                <div className={cls.selectedColor}>
+                  <div>COLOR:</div>
+                  <span>{selectedVariant?.color.name}</span>
                 </div>
-              ))}
-            </div>
+                <div className={cls.colors}>
+                  {product?.variants.map((el) => (
+                    <div className={cls.circleSection} key={el.id}>
+                      <div
+                        className={cls.rounded}
+                        style={{
+                          border:
+                            el.sku === selectedVariant?.sku
+                              ? "1px solid #000"
+                              : "",
+                        }}
+                        onClick={() =>
+                          navigate(`/products/${product.slug}/${el.sku}`)
+                        }
+                      >
+                        <div
+                          className={cls.circle}
+                          style={{
+                            backgroundColor: el.color.hex,
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
           <div className={cls.addButton}>
             <button>Add to bag</button>
           </div>
           <div className={cls.details}>
-            <div className={cls.text}>{product?.description}</div>
-            <div className={cls.openInfoBtn}>
-              <span>Product details</span>
-            </div>
+            {loading ? (
+              <Skeleton />
+            ) : (
+              <>
+                <div className={cls.text}>{product?.description}</div>
+                <div className={cls.openInfoBtn}>
+                  <span>Product details</span>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>
