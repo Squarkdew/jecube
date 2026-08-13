@@ -9,10 +9,16 @@ export default function ProductInfo({ product, selectedVariant, isOpen }) {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
 
+  const visibleVariants = product?.variants?.slice(0, 2) || [];
+  const remainingCount = Math.max((product?.variants?.length || 0) - 2, 0);
+
   return (
     <div className={cls.main}>
       <div className={cls.info}>
-        <div className={cls.general}>
+        <div
+          className={cls.general}
+          style={{ alignItems: isOpen ? "start" : "center" }}
+        >
           <div>
             <h1>{product?.name}</h1>
             <div>{formatPrice(selectedVariant?.price)}</div>
@@ -22,7 +28,7 @@ export default function ProductInfo({ product, selectedVariant, isOpen }) {
               className={`${cls.variantSwitcher} ${isOpen ? cls.isOpen : ""}`}
             >
               <div className={cls.colors}>
-                {product?.variants.map((el) => (
+                {product?.variants?.slice(0, 2).map((el) => (
                   <div className={cls.circleSection} key={el.id}>
                     <div
                       className={cls.rounded}
@@ -45,7 +51,11 @@ export default function ProductInfo({ product, selectedVariant, isOpen }) {
                     </div>
                   </div>
                 ))}
+                {remainingCount > 0 && (
+                  <div className={cls.moreVariants}>+{remainingCount}</div>
+                )}
               </div>
+
               <div className={cls.likeBtn}>
                 <FavoriteBorderRoundedIcon sx={{ fontSize: 28 }} />
               </div>

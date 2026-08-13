@@ -19,7 +19,6 @@
       border-bottom: 1.5px solid rgb(233 233 233);
       display: flex;
       justify-content: space-between;
-      align-items: center;
 
       .variantSwitcher {
         position: relative;
@@ -34,8 +33,12 @@
           transform: translateY(0);
           opacity: 1;
 
+          .moreVariants {
+            margin-left: 2px;
+          }
+
           .circleSection {
-            padding: 8px;
+            padding: 4px;
             cursor: pointer;
 
             .rounded {
