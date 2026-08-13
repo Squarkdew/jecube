@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getProductBySlug } from "@/entities/product/model/product.api";
+import NProgress from "nprogress";
 
 export function useProductPage() {
   const { productSlug, variantSku } = useParams();
@@ -15,6 +16,7 @@ export function useProductPage() {
     async function fetchProduct() {
       try {
         setLoading(true);
+        NProgress.start();
 
         const res = await getProductBySlug(productSlug);
 
@@ -29,6 +31,7 @@ export function useProductPage() {
         setError(e);
       } finally {
         setLoading(false);
+        NProgress.done();
       }
     }
 

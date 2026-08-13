@@ -1,9 +1,15 @@
+import "nprogress/nprogress.css";
 import "@/shared/styles/globals.scss";
 import { BrowserRouter } from "react-router-dom";
 import { Router } from "./router/router";
 import { useAuthStore } from "@/features/auth/model/useAuthStore";
 import { getMe } from "@/entities/user/api/getMe";
 import { useEffect } from "react";
+import NProgress from "nprogress";
+
+NProgress.configure({
+  showSpinner: false,
+});
 
 export function App() {
   const setUser = useAuthStore((state) => state.setUser);
