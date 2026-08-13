@@ -1,9 +1,9 @@
 // useBottomSheet.js
 import { useRef, useCallback, useEffect, useState } from "react";
 
-const OPEN_TRANSITION = "transform 0.3s linear";
+const OPEN_TRANSITION = "transform 0.4s ease-out";
 
-const CLOSE_TRANSITION = "transform 0.3s linear";
+const CLOSE_TRANSITION = "transform 0.45s ease-out";
 const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
 
 const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
