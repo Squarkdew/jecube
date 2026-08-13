@@ -11,7 +11,7 @@ export function ProductGrid({ products, productLoading, onResent }) {
 
   return (
     <section className={cls.grid}>
-      {!productLoading
+      {productLoading
         ? [1, 2, 3, 4].map((el) => (
             <div key={el} className={cls.cardSkeleton}>
               <div className={cls.imgSkeleton}>
