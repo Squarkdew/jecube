@@ -47,12 +47,12 @@ export default function ProductInfo({ product, selectedVariant, isOpen }) {
                 ))}
               </div>
               <div className={cls.likeBtn}>
-                <FavoriteBorderRoundedIcon />
+                <FavoriteBorderRoundedIcon sx={{ fontSize: 28 }} />
               </div>
             </div>
           ) : (
             <div className={cls.likeBtn}>
-              <FavoriteBorderRoundedIcon />
+              <FavoriteBorderRoundedIcon sx={{ fontSize: 26 }} />
             </div>
           )}
         </div>

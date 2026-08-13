@@ -26,13 +26,11 @@
         display: flex;
         align-items: center;
         justify-content: end;
+        z-index: 1;
         .colors {
           display: flex;
           align-items: center;
-          margin-left: -8px;
-          margin-top: 10px;
-          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.35s ease;
+          transition: transform 0.55s ease, opacity 0.45s ease;
           transform: translateY(0);
           opacity: 1;
 
@@ -62,10 +60,11 @@
         .likeBtn {
           transform: translateY(100%);
           opacity: 0;
+          width: 44px;
+          height: 44px;
 
           position: absolute;
-          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.35s ease;
+          transition: transform 0.55s ease, opacity 0.45s ease;
         }
       }
 
@@ -83,11 +82,9 @@
 
       .likeBtn {
         height: 40px;
+        width: 40px;
         cursor: pointer;
         padding: 8px;
-        svg {
-          font-size: 24px;
-        }
       }
 
       h1 {
