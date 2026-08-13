@@ -2,24 +2,27 @@ import Loading from "@/shared/ui/loading/Loading";
 import cls from "./ProductGrid.module.scss";
 import { ProductCard } from "@/entities/product";
 import ProductEmpty from "@/widgets/product-empty/ui/ProductEmpty";
+import Skeleton from "@/shared/ui/skeleton/Skeleton";
 
 export function ProductGrid({ products, productLoading, onResent }) {
-  if (productLoading)
-    return (
-      <div className={cls.middle}>
-        <Loading size="32px" />
-      </div>
-    );
-
   if (!products || products.length === 0) {
     return <ProductEmpty onReset={onResent} />;
   }
 
   return (
     <section className={cls.grid}>
-      {products.map((p) => (
-        <ProductCard key={p.id} product={p} />
-      ))}
+      {!productLoading
+        ? [1, 2, 3, 4].map((el) => (
+            <div key={el} className={cls.cardSkeleton}>
+              <div className={cls.imgSkeleton}>
+                <Skeleton />
+              </div>
+              <div className={cls.titleSkeleton}>
+                <Skeleton />
+              </div>
+            </div>
+          ))
+        : products.map((p) => <ProductCard key={p.id} product={p} />)}
     </section>
   );
 }

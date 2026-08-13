@@ -12,6 +12,17 @@
   width: 100%;
 }
 
+.cardSkeleton {
+  .imgSkeleton {
+    aspect-ratio: 0.85;
+  }
+  .titleSkeleton {
+    width: 75%;
+    height: 48.5px;
+    padding: 16px 0;
+  }
+}
+
 @media (max-width: 880px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
