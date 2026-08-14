@@ -9,6 +9,7 @@ const OPEN_RATIO_THRESHOLD = 0.1; // 10% высоты
 const FLICK_VELOCITY = 0.5; // px/ms — резкий свайп решает исход сам
 
 export function useBottomSheet({ peekHeight }) {
+  const isAnimating = useRef(false);
   const sheetRef = useRef(null);
   const scrollRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -45,8 +46,11 @@ export function useBottomSheet({ peekHeight }) {
 
     el.style.transform = `translate3d(0, ${y}px, 0)`;
   };
+
   const snapTo = useCallback(
     (open) => {
+      isAnimating.current = true;
+
       applyTransform(
         open ? 0 : getMaxTranslate(),
         true,
@@ -58,6 +62,20 @@ export function useBottomSheet({ peekHeight }) {
       if (scrollRef.current) {
         scrollRef.current.style.overflowY = open ? "auto" : "hidden";
       }
+
+      const el = sheetRef.current;
+      const onTransitionEnd = (e) => {
+        if (e.propertyName !== "transform") return;
+        isAnimating.current = false;
+        el?.removeEventListener("transitionend", onTransitionEnd);
+      };
+      el?.addEventListener("transitionend", onTransitionEnd);
+
+      // страховка на случай, если transitionend не сработает
+      // (например, элемент unmounted или transition прерван)
+      setTimeout(() => {
+        isAnimating.current = false;
+      }, 500); // чуть больше чем 0.45s CLOSE_TRANSITION
     },
     [getMaxTranslate]
   );
@@ -69,11 +87,10 @@ export function useBottomSheet({ peekHeight }) {
 
     let frame;
     const ro = new ResizeObserver(() => {
-      // ждём кадр, чтобы layout точно устаканился
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        // если сейчас идёт drag — не мешаем жесту
-        if (drag.current.mode) return;
+        // не мешаем ни драгу, ни snap-анимации
+        if (drag.current.mode || isAnimating.current) return;
         applyTransform(isOpen ? 0 : getMaxTranslate(), false);
       });
     });
@@ -84,6 +101,7 @@ export function useBottomSheet({ peekHeight }) {
       ro.disconnect();
     };
   }, [isOpen, getMaxTranslate]);
+
   useEffect(() => {
     const onMove = (e) => {
       const s = drag.current;
