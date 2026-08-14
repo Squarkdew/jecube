@@ -73,7 +73,7 @@ export default function MenuContent({ navigation, open, handleClose }) {
   return (
     <div className={cls.content}>
       {isMobile && (
-        <div className={`${cls.search} ${open ? cls.open : ""}`} cl>
+        <div className={`${cls.search} ${open ? cls.open : ""}`}>
           <div className={cls.searchBtn}>
             <div className={cls.searchIcon}>
               <Search size={20} />

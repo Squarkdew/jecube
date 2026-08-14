@@ -62,10 +62,28 @@ export function useBottomSheet({ peekHeight }) {
     [getMaxTranslate]
   );
   // начальное положение — свёрнуто
+  // useBottomSheet.js
   useEffect(() => {
-    applyTransform(getMaxTranslate(), false);
-  }, [getMaxTranslate]);
+    const el = sheetRef.current;
+    if (!el) return;
 
+    let frame;
+    const ro = new ResizeObserver(() => {
+      // ждём кадр, чтобы layout точно устаканился
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        // если сейчас идёт drag — не мешаем жесту
+        if (drag.current.mode) return;
+        applyTransform(isOpen ? 0 : getMaxTranslate(), false);
+      });
+    });
+
+    ro.observe(el);
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
+  }, [isOpen, getMaxTranslate]);
   useEffect(() => {
     const onMove = (e) => {
       const s = drag.current;
