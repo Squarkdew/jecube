@@ -7,6 +7,7 @@ import Loading from "@/shared/ui/loading/Loading";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronLeft, Search } from "lucide-react";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
+import BottomInfoScreen from "../screens/BottomInfoScreen";
 
 export default function MenuContent({ navigation, open, handleClose }) {
   const {
@@ -82,43 +83,53 @@ export default function MenuContent({ navigation, open, handleClose }) {
         </div>
       )}
 
-      {!isMain && (
-        <div className={`${cls.back} ${!open ? cls.close : ""}`}>
-          <button className={cls.button} onClick={back}>
-            <ChevronLeft strokeWidth={1.5} />
+      <div className={cls.scroll}>
+        {!isMain && (
+          <div className={`${cls.back} ${!open ? cls.close : ""}`}>
+            <button className={cls.button} onClick={back}>
+              <ChevronLeft strokeWidth={1.5} />
 
-            <span key={title}>{title}</span>
-          </button>
+              <span key={title}>{title}</span>
+            </button>
+          </div>
+        )}
+
+        {screen === "categories" && (
+          <CategoriesScreen
+            open={open}
+            onSelect={openCategory}
+            categories={categories}
+            isMobile={isMobile}
+          />
+        )}
+
+        {screen === "gender" && (
+          <GenderScreen
+            open={open}
+            category={category}
+            onSelect={openGender}
+            isMobile={isMobile}
+          />
+        )}
+
+        {screen === "types" && (
+          <ProductTypesScreen
+            open={open}
+            category={category}
+            gender={gender}
+            handleClose={handleClose}
+            isMobile={isMobile}
+          />
+        )}
+        <div className={cls.bottomInfo}>
+          <BottomInfoScreen
+            open={open}
+            handleClose={handleClose}
+            isMobile={isMobile}
+            startIndex={categories.length}
+          />
         </div>
-      )}
-
-      {screen === "categories" && (
-        <CategoriesScreen
-          open={open}
-          onSelect={openCategory}
-          categories={categories}
-          isMobile={isMobile}
-        />
-      )}
-
-      {screen === "gender" && (
-        <GenderScreen
-          open={open}
-          category={category}
-          onSelect={openGender}
-          isMobile={isMobile}
-        />
-      )}
-
-      {screen === "types" && (
-        <ProductTypesScreen
-          open={open}
-          category={category}
-          gender={gender}
-          handleClose={handleClose}
-          isMobile={isMobile}
-        />
-      )}
+      </div>
     </div>
   );
 }

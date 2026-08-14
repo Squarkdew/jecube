@@ -1,6 +1,20 @@
 .content {
   flex: 1;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .scroll {
+    height: calc(100dvh - 80px);
+
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bottomInfo {
+    margin-top: auto;
+  }
 
   .back {
     display: flex;
@@ -87,5 +101,9 @@
 @media (max-width: 1024px) {
   .back {
     padding: 28px 16px 0px !important;
+  }
+
+  .scroll {
+    height: calc(100dvh - 112px) !important;
   }
 }

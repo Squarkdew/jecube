@@ -6,6 +6,7 @@ export default function AnimatedMenuList({
   items = [],
   renderItem,
   open = true,
+  startIndex = 0,
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -21,7 +22,7 @@ export default function AnimatedMenuList({
     }, 150);
 
     return () => clearTimeout(timer);
-  }, [items, open]);
+  }, [open]);
 
   return (
     <ul className={cls.list}>
@@ -33,7 +34,7 @@ export default function AnimatedMenuList({
               ${visible ? cls.visible : ""}
             `}
           style={{
-            transitionDelay: visible ? `${index * 80}ms` : "0ms",
+            transitionDelay: visible ? `${(startIndex + index) * 80}ms` : "0ms",
           }}
         >
           {renderItem(item)}

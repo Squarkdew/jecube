@@ -8,7 +8,9 @@ export default function NavigationMenu({ open, onClose }) {
   const navigation = useMenuNavigation();
 
   const handleClose = () => {
-    navigation.reset();
+    setTimeout(() => {
+      navigation.reset();
+    }, 300);
     onClose();
   };
 
