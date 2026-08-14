@@ -1,0 +1,17 @@
+.quantity {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: "Sora", serif;
+  padding: 24px;
+}
+
+.empty {
+  height: calc(100dvh - 80px);
+  display: flex;
+}
+
+@media (max-width: 1024px) {
+  .empty {
+    height: calc(100dvh - 56px);
+  }
+}

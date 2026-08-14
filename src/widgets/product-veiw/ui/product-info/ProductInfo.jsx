@@ -5,6 +5,7 @@ import { formatPrice } from "@/shared/lib/formatPrice";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import Skeleton from "@/shared/ui/skeleton/Skeleton";
+import AddToWishlistButton from "@/features/add-to-wishlist/ui/AddToWishlistButton";
 
 export default function ProductInfo({
   loading,
@@ -66,12 +67,15 @@ export default function ProductInfo({
               </div>
 
               <div className={cls.likeBtn}>
-                <FavoriteBorderRoundedIcon sx={{ fontSize: 28 }} />
+                <AddToWishlistButton
+                  variantId={selectedVariant?.id}
+                  size={28}
+                />
               </div>
             </div>
           ) : (
             <div className={cls.likeBtn}>
-              <FavoriteBorderRoundedIcon sx={{ fontSize: 26 }} />
+              <AddToWishlistButton variantId={selectedVariant?.id} size={28} />
             </div>
           )}
         </div>

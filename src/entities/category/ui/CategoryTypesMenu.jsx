@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import cls from "./CategoryMenu.module.scss";
-import { getCategory } from "../model/category.api";
+import { getCategory } from "../api/category.api";
 import { useNavigate } from "react-router-dom";
 
 export default function CategoryTypesMenu({ category }) {

@@ -94,7 +94,7 @@ export default function Header({
       </div>
       <div className={cls.right}>
         <div className={cls.icons}>
-          <a href="/favorites">
+          <a href="/wishlist">
             <Heart />
           </a>
           <a href="/cart">

@@ -1,0 +1,41 @@
+.grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.middle {
+  height: calc(100vh - 282px);
+  width: 100%;
+}
+
+.cardSkeleton {
+  padding: 8px;
+
+  .imgSkeleton {
+    aspect-ratio: 0.85;
+  }
+  .titleSkeleton {
+    width: 100%;
+    height: 48.5px;
+    padding: 16px 0;
+  }
+  .priceSkeleton {
+    width: 60%;
+    height: 18px;
+  }
+}
+
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

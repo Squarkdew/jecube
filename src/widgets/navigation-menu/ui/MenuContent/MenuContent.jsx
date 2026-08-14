@@ -1,4 +1,4 @@
-import { getCategories } from "@/entities/category/model/category.api";
+import { getCategories } from "@/entities/category/api/category.api";
 import CategoriesScreen from "../screens/CategoriesScreen";
 import GenderScreen from "../screens/GenderScreen";
 import ProductTypesScreen from "../screens/ProductTypesScreen";

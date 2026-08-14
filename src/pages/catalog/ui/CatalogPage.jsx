@@ -6,7 +6,7 @@ import cls from "./CatalogPage.module.scss";
 import ErrorPage from "@/pages/error-page/ui/ErrorPage";
 import Loading from "@/shared/ui/loading/Loading";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { getCategory } from "@/entities/category/model/category.api";
+import { getCategory } from "@/entities/category/api/category.api";
 import CatalogTypesNav from "./sections/CatalogTypesNav/CatalogTypesNav";
 import ProductEmpty from "@/widgets/product-empty/ui/ProductEmpty";
 

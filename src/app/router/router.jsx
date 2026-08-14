@@ -11,6 +11,7 @@ import VerifyEmailPage from "@/pages/verify-email/ui/VerifyEmailPage";
 import LoginPage from "@/pages/login/ui/LoginPage";
 import ProductPage from "@/pages/product/ui/ProductPage";
 import ProductLayout from "../layouts/ProductLayout";
+import WishlistPage from "@/pages/wishlist/ui/WishlistPage";
 
 export function Router() {
   return (
@@ -33,6 +34,7 @@ export function Router() {
         <Route path="/verify-email" element={<VerifyEmailPage />} />
 
         <Route path="/:gender/:category/:type?" element={<CatalogPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
 
         <Route path="*" element={<ErrorPage status={404} />} />
       </Route>

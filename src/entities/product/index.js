@@ -1,2 +1,2 @@
-export { getProducts } from "./model/product.api";
+export { getProducts } from "./api/product.api";
 export { ProductCard } from "./ui/ProductCard";

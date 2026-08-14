@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getCategories } from "../model/category.api";
+import { getCategories } from "../api/category.api";
 import cls from "./CategoryMenu.module.scss";
 
 export default function CategoryMenu({ onSelect, open }) {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getProductBySlug } from "@/entities/product/model/product.api";
+import { getProductBySlug } from "@/entities/product/api/product.api";
 import NProgress from "nprogress";
 
 export function useProductPage() {
