@@ -3,13 +3,13 @@ import React from "react";
 import { useBottomSheet } from "./useBottomSheet";
 import cls from "./ProductBottomSheet.module.scss";
 
-const PEEK_HEIGHT = 120; // высота видимой части в свёрнутом виде — подберите под макет
-
-export default function ProductBottomSheet({ children }) {
-  const { sheetRef, scrollRef, isOpen, handlers } = useBottomSheet({
-    peekHeight: PEEK_HEIGHT,
-  });
-
+export default function ProductBottomSheet({
+  children,
+  sheetRef,
+  scrollRef,
+  isOpen,
+  handlers,
+}) {
   return (
     <div ref={sheetRef} className={cls.sheet} data-open={isOpen}>
       <div
@@ -23,7 +23,7 @@ export default function ProductBottomSheet({ children }) {
         >
           <div className={cls.line} />
         </div>
-        <div className={cls.content}>{children({ isOpen })}</div>
+        <div className={cls.content}>{children}</div>
       </div>
     </div>
   );

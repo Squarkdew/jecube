@@ -1,4 +1,27 @@
 .gallery {
+}
+
+.imagesSection {
+  position: relative;
+  .wishlistButton {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    z-index: 1;
+    transform: scale(0.9);
+  }
+
+  .open {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+}
+
+.images {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -20,6 +43,14 @@
   .gallery {
     height: calc(100dvh - 120px - 56px);
     margin-top: 56px;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .images {
+    height: calc(100dvh - 120px - 56px);
     overflow-y: scroll;
     display: flex;
     flex-direction: column;

@@ -18,6 +18,7 @@
       padding-bottom: 24px;
       border-bottom: 1.5px solid rgb(233 233 233);
       display: flex;
+      align-items: center;
 
       .variantSwitcher {
         position: relative;
@@ -28,9 +29,11 @@
         .colors {
           display: flex;
           align-items: center;
-          transition: transform 0.5s ease, opacity 0.4s ease;
+          transition: transform 0.5s ease, opacity 0.3s ease,
+            visibility 0.3s ease;
           transform: translateY(0);
           opacity: 1;
+          visibility: visible;
 
           .moreVariants {
             margin-left: 2px;
@@ -60,25 +63,29 @@
           }
         }
         .likeBtn {
-          transform: translateY(100%);
+          transform: translateY(30px);
+          visibility: hidden;
           opacity: 0;
-          width: 44px;
-          height: 44px;
+          width: 40px;
+          height: 40px;
 
           position: absolute;
-          transition: transform 0.5s ease, opacity 0.4s ease;
+          transition: transform 0.5s ease, opacity 0.3s ease,
+            visibility 0.3s ease;
         }
       }
 
       .isOpen {
         .colors {
-          transform: translateY(-100%);
+          transform: translateY(-30px);
           opacity: 0;
+          visibility: hidden;
         }
 
         .likeBtn {
           transform: translateY(0);
           opacity: 1;
+          visibility: visible;
         }
       }
 

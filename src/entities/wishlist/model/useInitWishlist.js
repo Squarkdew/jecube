@@ -21,14 +21,10 @@ export function useInitWishlist() {
       try {
         const localIds = localWishlistApi.getIds();
 
-        console.log(localIds);
-
         if (isAuth) {
           const items = localIds.length
             ? await remoteWishlistApi.syncLocalWishlist(localIds)
             : await remoteWishlistApi.getWishlist();
-
-          console.log("REMOTE ITEMS:", items);
 
           setWishlist(items);
 
@@ -42,8 +38,6 @@ export function useInitWishlist() {
           }
 
           const items = await getGuestWishlist(localIds);
-
-          console.log("GUEST ITEMS:", items);
 
           setWishlist(items);
         }

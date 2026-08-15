@@ -20,10 +20,7 @@ export default function ProductInfo({
   return (
     <div className={cls.main}>
       <div className={cls.info}>
-        <div
-          className={cls.general}
-          style={{ alignItems: isOpen ? "start" : "center" }}
-        >
+        <div className={cls.general}>
           <div className={cls.mainInfo}>
             <div className={cls.title}>
               {loading ? <Skeleton /> : product?.name}
