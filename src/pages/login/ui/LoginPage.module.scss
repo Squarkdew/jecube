@@ -1,5 +1,5 @@
 .main {
-  height: calc(100vh - 88px);
+  min-height: calc(100vh - 88px);
   display: flex;
   justify-content: space-between;
   font-family: "Sora", sans-serif;
@@ -84,6 +84,38 @@
             border: none;
           }
         }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .main {
+    flex-direction: column;
+    gap: 40px;
+
+    padding: 30px 24px;
+    margin: 0;
+
+    .left {
+      width: 100%;
+
+      .text {
+        font-size: 38px;
+      }
+
+      .description {
+        font-size: 13px;
+      }
+
+      .form {
+        width: 100%;
+      }
+    }
+
+    .right {
+      .container {
+        width: 100%;
       }
     }
   }

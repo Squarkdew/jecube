@@ -77,3 +77,13 @@
     }
   }
 }
+@media (max-width: 767px) {
+  .register {
+    .inputs {
+      flex-direction: column;
+      .side {
+        width: 100% !important;
+      }
+    }
+  }
+}
