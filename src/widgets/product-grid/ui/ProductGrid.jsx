@@ -5,7 +5,7 @@ import ProductEmpty from "@/widgets/product-empty/ui/ProductEmpty";
 import Skeleton from "@/shared/ui/skeleton/Skeleton";
 
 export function ProductGrid({ products, productLoading, onResent }) {
-  if (!products || products.length === 0) {
+  if (!products || (products.length === 0 && !productLoading)) {
     return <ProductEmpty onReset={onResent} />;
   }
 

@@ -3,9 +3,18 @@ import cls from "./CatalogTypesNav.module.scss";
 import { NavLink, useParams } from "react-router-dom";
 import { normalizePath } from "@/shared/lib/path/isPathActive";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Skeleton from "@/shared/ui/skeleton/Skeleton";
 
-export default function CatalogTypesNav({ categoryInfo }) {
+export default function CatalogTypesNav({ categoryInfo, categoryLoading }) {
   const { gender, category, type } = useParams();
+
+  if (categoryLoading) {
+    return (
+      <div className={cls.typesSkeleton}>
+        <Skeleton />
+      </div>
+    );
+  }
 
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);

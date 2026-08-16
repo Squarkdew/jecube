@@ -9,6 +9,8 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { getCategory } from "@/entities/category/api/category.api";
 import CatalogTypesNav from "./sections/CatalogTypesNav/CatalogTypesNav";
 import ProductEmpty from "@/widgets/product-empty/ui/ProductEmpty";
+import NProgress from "nprogress";
+import Skeleton from "@/shared/ui/skeleton/Skeleton";
 
 export function CatalogPage() {
   const [products, setProducts] = useState([]);
@@ -45,6 +47,7 @@ export function CatalogPage() {
   useEffect(() => {
     const loadCategory = async () => {
       setCategoryLoading(true);
+      NProgress.start();
 
       try {
         const data = await getCategory(category);
@@ -53,27 +56,30 @@ export function CatalogPage() {
         setError(err);
       } finally {
         setCategoryLoading(false);
+        NProgress.done();
       }
     };
 
     loadCategory();
   }, [category]);
 
-  if (categoryLoading)
-    return (
-      <div className={cls.middle}>
-        <Loading size="40px" />;
-      </div>
-    );
-
   if (error) return <ErrorPage status={error.status} />;
 
   return (
     <div className={cls.main}>
       <div className={cls.title}>
-        <h1> {categoryInfo?.name}</h1>
+        {categoryLoading ? (
+          <div className={cls.titleSkeleton}>
+            <Skeleton />
+          </div>
+        ) : (
+          <h1>{categoryInfo?.name}</h1>
+        )}
       </div>
-      <CatalogTypesNav categoryInfo={categoryInfo} />
+      <CatalogTypesNav
+        categoryInfo={categoryInfo}
+        categoryLoading={categoryLoading}
+      />
 
       <div className={cls.grid}>
         <ProductGrid

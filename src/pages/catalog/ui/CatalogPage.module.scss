@@ -11,11 +11,18 @@
     padding: 0 24px;
     text-transform: capitalize;
     margin-top: 40px;
-
     h1 {
       margin: 0px 0px 16px;
       font-size: 32px;
       font-weight: 300;
+    }
+
+    .titleSkeleton {
+      margin: 0px 0px 16px;
+
+      height: 38px;
+      padding: 6px 0px 0px;
+      width: 200px;
     }
   }
 }

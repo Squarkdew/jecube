@@ -1,3 +1,10 @@
+.typesSkeleton {
+  margin-bottom: 32px;
+  padding: 10px 24px 8px;
+  width: 50%;
+  height: 61.5px;
+}
+
 .main {
   margin-bottom: 32px;
   padding: 8px 24px 12px;
@@ -89,6 +96,12 @@
 @media (max-width: 1024px) {
   .main {
     top: 56px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .typesSkeleton {
+    width: 100% !important;
     padding-left: 16px;
     padding-right: 16px;
   }
