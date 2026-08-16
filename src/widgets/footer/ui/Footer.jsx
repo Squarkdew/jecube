@@ -7,9 +7,7 @@ export default function Footer() {
       <div className={cls.footerNavigation}></div>
       <div className={cls.footerCompanyInfo}>
         <div className={cls.company}>© JE CUBE 2026</div>
-        <div className={cls.logo}>
-          <span></span>
-        </div>
+
         <div className={cls.country}>
           <div>
             <Globe size={14} /> <span>INTERNATIONAL SITE/ENGLISH</span>

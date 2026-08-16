@@ -6,7 +6,7 @@
   .footerCompanyInfo {
     padding: 30px 25px 24px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
 
     .company {
       font-size: 12px;
@@ -38,5 +38,14 @@
         }
       }
     }
+  }
+}
+
+@media (max-width: 512px) {
+  .footerCompanyInfo {
+    display: flex !important;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 8px;
   }
 }
