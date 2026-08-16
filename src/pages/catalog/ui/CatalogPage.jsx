@@ -26,6 +26,7 @@ export function CatalogPage() {
 
   const get = async () => {
     setProductLoading(true);
+    NProgress.start();
 
     try {
       const categoryRes = await getCategory(category);
@@ -37,6 +38,7 @@ export function CatalogPage() {
       setError(err);
     } finally {
       setProductLoading(false);
+      NProgress.done();
     }
   };
 
@@ -47,7 +49,6 @@ export function CatalogPage() {
   useEffect(() => {
     const loadCategory = async () => {
       setCategoryLoading(true);
-      NProgress.start();
 
       try {
         const data = await getCategory(category);
@@ -56,7 +57,6 @@ export function CatalogPage() {
         setError(err);
       } finally {
         setCategoryLoading(false);
-        NProgress.done();
       }
     };
 
