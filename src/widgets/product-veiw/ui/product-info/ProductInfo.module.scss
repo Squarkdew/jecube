@@ -9,8 +9,8 @@
   justify-content: center;
 
   .info {
-    margin-top: auto;
-    margin-bottom: auto;
+    max-width: 720px;
+    margin: auto;
 
     font-family: "Sora", serif;
 
@@ -273,13 +273,10 @@
     position: relative;
     padding: 0 16px;
     display: block;
+    max-width: none;
 
-    // .info {
-    //   .interactions {
-    //     .switcher {
-    //       display: none;
-    //     }
-    //   }
-    // }
+    .info {
+      max-width: none;
+    }
   }
 }
