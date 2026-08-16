@@ -12,6 +12,7 @@ export default function ProductInfo({
   product,
   selectedVariant,
   isOpen,
+  setIsDetailsOpen,
 }) {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -127,7 +128,10 @@ export default function ProductInfo({
             ) : (
               <>
                 <div className={cls.text}>{product?.description}</div>
-                <div className={cls.openInfoBtn}>
+                <div
+                  className={cls.openInfoBtn}
+                  onClick={() => setIsDetailsOpen(true)}
+                >
                   <span>Product details</span>
                 </div>
               </>

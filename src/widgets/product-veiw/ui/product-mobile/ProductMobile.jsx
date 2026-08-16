@@ -8,7 +8,12 @@ import { useBottomSheet } from "../product-bottom-sheet/useBottomSheet";
 
 const PEEK_HEIGHT = 120; // высота видимой части в свёрнутом виде — подберите под макет
 
-export default function ProductMobile({ product, selectedVariant, loading }) {
+export default function ProductMobile({
+  product,
+  selectedVariant,
+  loading,
+  setIsDetailsOpen,
+}) {
   const { sheetRef, scrollRef, isOpen, handlers } = useBottomSheet({
     peekHeight: PEEK_HEIGHT,
   });
@@ -30,6 +35,7 @@ export default function ProductMobile({ product, selectedVariant, loading }) {
           product={product}
           isOpen={isOpen}
           selectedVariant={selectedVariant}
+          setIsDetailsOpen={setIsDetailsOpen}
         />
 
         <Footer />
