@@ -1,4 +1,42 @@
 .footer {
-  height: 500px;
-  background-color: bisque;
+  background-color: #fff;
+  border-top: 1px solid #a4a4a4;
+  font-family: "Sora", serif;
+
+  .footerCompanyInfo {
+    padding: 30px 25px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    .company {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      text-align: center;
+
+      span {
+        font-size: 36px;
+        font-weight: 600;
+      }
+    }
+
+    .country {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      font-size: 12px;
+
+      div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        span {
+          line-height: 24px;
+        }
+      }
+    }
+  }
 }

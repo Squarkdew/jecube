@@ -4,7 +4,7 @@
   font-family: "Sora", serif;
   position: sticky;
   top: 80px;
-  background-color: #fafafa;
+  background-color: #fff;
   z-index: 20;
 
   .leftArrow,
@@ -31,13 +31,13 @@
   .leftArrow {
     justify-content: flex-start;
     left: 8px;
-    background: linear-gradient(to left, transparent, #fafafa 60%);
+    background: linear-gradient(to left, transparent, #fff 60%);
   }
 
   .rightArrow {
     justify-content: flex-end;
     right: 8px;
-    background: linear-gradient(to right, transparent, #fafafa 60%);
+    background: linear-gradient(to right, transparent, #fff 60%);
 
     cursor: pointer;
   }
