@@ -51,7 +51,7 @@ export default function Header({
 
     const timer = setTimeout(() => {
       setForceScrolled(false);
-    }, 350);
+    }, 450);
 
     return () => clearTimeout(timer);
   }, [isMobileOpen]);

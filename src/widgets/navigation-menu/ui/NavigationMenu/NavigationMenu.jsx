@@ -10,7 +10,7 @@ export default function NavigationMenu({ open, onClose }) {
   const handleClose = () => {
     setTimeout(() => {
       navigation.reset();
-    }, 300);
+    }, 400);
     onClose();
   };
 
