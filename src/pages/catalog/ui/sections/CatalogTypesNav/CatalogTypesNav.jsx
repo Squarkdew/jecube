@@ -72,6 +72,30 @@ export default function CatalogTypesNav({ categoryInfo, categoryLoading }) {
     checkScroll();
   }, [type, category]);
 
+  const scrollRight = () => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    const target = Math.min(el.scrollLeft + 200, maxScroll);
+
+    el.scrollTo({
+      left: target,
+      behavior: "smooth",
+    });
+  };
+
+  const scrollLeft = () => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const target = Math.max(el.scrollLeft - 200, 0);
+
+    el.scrollTo({
+      left: target,
+      behavior: "smooth",
+    });
+  };
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -90,15 +114,7 @@ export default function CatalogTypesNav({ categoryInfo, categoryLoading }) {
   return (
     <div className={cls.main}>
       {canScrollLeft && (
-        <button
-          className={cls.leftArrow}
-          onClick={() =>
-            containerRef.current.scrollBy({
-              left: -200,
-              behavior: "smooth",
-            })
-          }
-        >
+        <button className={cls.leftArrow} onClick={scrollLeft}>
           <ChevronLeft />
         </button>
       )}
@@ -140,15 +156,7 @@ export default function CatalogTypesNav({ categoryInfo, categoryLoading }) {
         </div>
       </div>
       {canScrollRight && (
-        <button
-          className={cls.rightArrow}
-          onClick={() =>
-            containerRef.current.scrollBy({
-              left: 200,
-              behavior: "smooth",
-            })
-          }
-        >
+        <button className={cls.rightArrow} onClick={scrollRight}>
           <ChevronRight />
         </button>
       )}
