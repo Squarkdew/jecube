@@ -30,8 +30,10 @@
 
 .image {
   width: 100%;
-  aspect-ratio: 1 / 1;
   overflow: hidden;
+  &:first-child {
+    aspect-ratio: 1/1;
+  }
 }
 
 .image img {
@@ -68,6 +70,7 @@
 
     display: flex;
     align-items: center;
+
     justify-content: center;
 
     &:first-child {
