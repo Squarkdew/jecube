@@ -67,7 +67,7 @@ export default function LoginForm() {
               onChange: () => clearErrors("root"),
             })}
             placeholder="Enter your email"
-            autoComplete="email"
+            autoComplete="username"
           />
           {errors.email && <small>{errors.email.message}</small>}
         </div>

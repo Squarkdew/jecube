@@ -12,6 +12,7 @@ import LoginPage from "@/pages/login/ui/LoginPage";
 import ProductPage from "@/pages/product/ui/ProductPage";
 import ProductLayout from "../layouts/ProductLayout";
 import WishlistPage from "@/pages/wishlist/ui/WishlistPage";
+import CartPage from "@/pages/cart/ui/CartPage";
 
 export function Router() {
   return (
@@ -35,6 +36,7 @@ export function Router() {
 
         <Route path="/:gender/:category/:type?" element={<CatalogPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/cart" element={<CartPage />} />
 
         <Route path="*" element={<ErrorPage status={404} />} />
       </Route>

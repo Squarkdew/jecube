@@ -6,6 +6,7 @@ import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import Skeleton from "@/shared/ui/skeleton/Skeleton";
 import AddToWishlistButton from "@/features/add-to-wishlist/ui/AddToWishlistButton";
+import AddToCartButton from "@/features/add-to-cart/ui/addToCartButton";
 
 export default function ProductInfo({
   loading,
@@ -120,7 +121,7 @@ export default function ProductInfo({
             )}
           </div>
           <div className={cls.addButton}>
-            <button>Add to bag</button>
+            <AddToCartButton variantId={selectedVariant?.id} />
           </div>
           <div className={cls.details}>
             {loading ? (

@@ -7,6 +7,7 @@ import { getMe } from "@/entities/user/api/getMe";
 import { useEffect } from "react";
 import NProgress from "nprogress";
 import { useInitWishlist } from "@/entities/wishlist/model/useInitWishlist";
+import { useInitCart } from "@/entities/cart/model/useInitCart";
 
 NProgress.configure({
   showSpinner: false,
@@ -16,6 +17,7 @@ export function App() {
   const setUser = useAuthStore((state) => state.setUser);
   const finishChecking = useAuthStore((state) => state.finishChecking);
   useInitWishlist();
+  useInitCart();
 
   const initAuth = async () => {
     const token = localStorage.getItem("token");

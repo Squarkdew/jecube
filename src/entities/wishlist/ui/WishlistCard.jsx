@@ -7,6 +7,7 @@ import { Handbag } from "lucide-react";
 import AddToWishlistButton from "@/features/add-to-wishlist/ui/AddToWishlistButton";
 
 export default function WishlistCard({ variant }) {
+  console.log(variant);
   const navigate = useNavigate();
 
   return (
@@ -22,7 +23,7 @@ export default function WishlistCard({ variant }) {
       <div className={cls.imageWrap}>
         <ImageCarousel
           images={variant?.images || []}
-          altFallback={variant.product.name}
+          altFallback={variant?.product?.name}
           showArrowsOnHover
           resetKey={variant?.id}
         />
@@ -30,7 +31,7 @@ export default function WishlistCard({ variant }) {
 
       <div className={cls.body}>
         <div className={cls.info}>
-          <h3 className={cls.title}>{variant.product.name}</h3>
+          <h3 className={cls.title}>{variant?.product?.name}</h3>
           <span className={cls.price}>{formatPrice(variant.price)}</span>
         </div>
         <div

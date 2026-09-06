@@ -14,7 +14,7 @@ export default function WishlistPage() {
   useInitWishlist();
 
   const navigate = useNavigate();
-  if (wishlist.length === 0 && !isLoading) {
+  if (wishlist.length === 0 && isInitialized) {
     return (
       <div className={cls.empty}>
         <WishlistEmpty onReset={() => navigate(`/`)} />

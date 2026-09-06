@@ -1,0 +1,159 @@
+.cart {
+  font-family: "Sora", serif;
+  display: flex;
+  height: 100%;
+
+  .left {
+    flex: 1 1 0;
+    .quantity {
+      padding: 24px;
+      font-weight: 500;
+      font-size: 18px;
+    }
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background-color: rgb(233 233 233);
+
+      .cardSkeleton {
+        display: grid;
+        grid-template-columns: minmax(280px, min(30%, 450px)) 1fr;
+
+        background: #fff;
+      }
+
+      .skeletonImage {
+        width: 100%;
+
+        .skeleton {
+          width: 100%;
+          height: 100%;
+          aspect-ratio: 4 / 5;
+        }
+      }
+
+      .skeletonInfo {
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        gap: 12px;
+
+        .skeleton {
+          width: 100%;
+          height: 18px;
+
+          &:nth-child(2) {
+            width: 60%;
+          }
+
+          &:last-child {
+            width: 30%;
+          }
+        }
+      }
+    }
+  }
+
+  .right {
+    background-color: #fff;
+    flex: 0 0 30%;
+    max-width: 580px;
+    min-width: 375px;
+    width: 30%;
+    min-height: calc(100vh - 80px);
+    border-left: 1px solid rgb(233 233 233 / 1);
+
+    .checkout {
+      padding: 24px;
+      position: sticky;
+      top: 80px;
+
+      .subtotal {
+        display: flex;
+        justify-content: space-between;
+        padding: 0px 5px 24px;
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 20px;
+      }
+      .checkoutBtn {
+        margin-bottom: 24px;
+        .button {
+          //   padding: 24px;
+          //   width: 100%;
+          //   border: none;
+          //   border-radius: 5px;
+
+          width: 100%;
+          height: 56px;
+          border-radius: 40px;
+          font-size: 14px;
+          font-weight: 600;
+          color: #fff;
+          outline: none;
+          padding: 0;
+          border: none;
+          cursor: pointer;
+          background-color: #121314;
+        }
+      }
+
+      .disclaimer {
+        text-align: center;
+        color: #4d5358;
+        font-size: 10px;
+        line-height: 16px;
+        padding-bottom: 20px;
+      }
+    }
+  }
+}
+
+.empty {
+  height: calc(100dvh - 80px);
+  display: flex;
+}
+
+@media (max-width: 1024px) {
+  .cardSkeleton {
+    grid-template-columns: 40% 1fr !important;
+    .skeletonInfo {
+      padding: 16px 8px !important;
+    }
+  }
+  .empty {
+    height: calc(100dvh - 56px);
+  }
+  .cart {
+    flex-direction: column;
+    height: auto;
+
+    .left {
+      min-height: calc(100vh - 80px);
+      width: 100%;
+      flex: none;
+    }
+
+    .right {
+      z-index: 2;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 0;
+
+      position: sticky;
+      bottom: 0;
+
+      border-left: none;
+      border-top: 1px solid rgb(233 233 233 / 1);
+      flex: none;
+
+      .checkout {
+        position: static;
+        padding: 16px 24px;
+      }
+    }
+  }
+}

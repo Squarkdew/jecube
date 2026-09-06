@@ -27,8 +27,12 @@ export default function CategoriesSection() {
     <div className={cls.main}>
       <div className={cls.text}>Shop by Category</div>
       <div className={cls.categories}>
-        {categories.map((el) => (
-          <div className={cls.category} onClick={() => navigate(el.url)}>
+        {categories.map((el, i) => (
+          <div
+            className={cls.category}
+            onClick={() => navigate(el.url)}
+            key={i}
+          >
             <div className={cls.img}>
               <img src={el.img} alt="" />
             </div>

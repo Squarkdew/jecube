@@ -11,9 +11,3 @@ export async function getProductBySlug(slug) {
 
   return data;
 }
-
-export async function getGuestWishlist(ids) {
-  const { data } = await http.post(`/wishlist/guest`, { ids });
-
-  return data;
-}

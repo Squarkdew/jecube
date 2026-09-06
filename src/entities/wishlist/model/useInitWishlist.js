@@ -3,7 +3,6 @@ import { useAuthStore } from "@/features/auth/model/useAuthStore";
 import { useWishlistStore } from "./useWishlistStore";
 import { localWishlistApi } from "../api/localWishlist.api";
 import { remoteWishlistApi } from "../api/remoteWishlist.api";
-import { getGuestWishlist } from "@/entities/product/api/product.api";
 
 export function useInitWishlist() {
   const isAuth = useAuthStore((s) => s.isAuth);
@@ -37,7 +36,7 @@ export function useInitWishlist() {
             return;
           }
 
-          const items = await getGuestWishlist(localIds);
+          const items = await remoteWishlistApi.getGuestWishlist(localIds);
 
           setWishlist(items);
         }
