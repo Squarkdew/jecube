@@ -6,7 +6,7 @@ import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import Skeleton from "@/shared/ui/skeleton/Skeleton";
 import AddToWishlistButton from "@/features/add-to-wishlist/ui/AddToWishlistButton";
-import AddToCartButton from "@/features/add-to-cart/ui/addToCartButton";
+import AddToCartButton from "@/features/add-to-cart/ui/AddToCartButton";
 
 export default function ProductInfo({
   loading,
