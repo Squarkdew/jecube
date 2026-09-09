@@ -7,6 +7,7 @@ import { useIsMobile } from "@/shared/hooks/useIsMobile";
 
 export default function ProductGallery({ selectedVariant, loading, isOpen }) {
   const isMobile = useIsMobile();
+
   return (
     <div className={cls.gallery}>
       {loading ? (

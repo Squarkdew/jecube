@@ -200,6 +200,7 @@
         height: 138.5px;
         .text {
           position: relative;
+          overflow-wrap: break-word;
 
           line-height: 1.5;
           font-size: 14px;

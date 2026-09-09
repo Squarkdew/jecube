@@ -14,7 +14,6 @@ export default function ProductDesktop({
     <div className={cls.main}>
       <div className={cls.desktop}>
         <ProductGallery selectedVariant={selectedVariant} loading={loading} />
-
         <ProductInfo
           product={product}
           selectedVariant={selectedVariant}

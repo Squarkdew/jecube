@@ -72,7 +72,12 @@ export default function CartVeiw() {
             <div>{formatPrice(subtotal)}</div>
           </div>
           <div className={cls.checkoutBtn}>
-            <button className={cls.button}>Proceed to Checkout</button>
+            <button
+              className={cls.button}
+              onClick={() => navigate("/checkout")}
+            >
+              Proceed to Checkout
+            </button>
           </div>
           <div className={cls.disclaimer}>
             By proceeding with this payment, you accept the Terms and Conditions

@@ -20,7 +20,7 @@ export function ProductCard({ product }) {
   return (
     <article
       className={cls.card}
-      onClick={() => navigate(`/products/${product.slug}`)}
+      onClick={() => navigate(`/products/${product.slug}/${activeVariant.sku}`)}
     >
       <div className={cls.imageWrap}>
         <ImageCarousel

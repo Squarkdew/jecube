@@ -1,14 +1,32 @@
 import ImageCarousel from "@/shared/ui/image-carousel/ImageCarousel";
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import cls from "./WishlistCard.module.scss";
 import { formatPrice } from "@/shared/lib/formatPrice";
 import { Handbag } from "lucide-react";
 import AddToWishlistButton from "@/features/add-to-wishlist/ui/AddToWishlistButton";
+import { useAddToCart } from "@/features/add-to-cart/model/useAddToCart";
+import Loading from "@/shared/ui/loading/Loading";
 
 export default function WishlistCard({ variant }) {
-  console.log(variant);
   const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(false);
+
+  const addToCart = useAddToCart();
+
+  const add = async () => {
+    if (loading) return;
+
+    try {
+      setLoading(true);
+      await addToCart(variant.id);
+    } catch (e) {
+      console.log(e);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div
@@ -38,10 +56,17 @@ export default function WishlistCard({ variant }) {
           className={cls.addToBag}
           onClick={(e) => {
             e.stopPropagation();
+            add();
           }}
         >
-          <Handbag size={17} />
-          <span>Add to bag</span>
+          {loading ? (
+            <Loading size="20px" color="#fff" />
+          ) : (
+            <>
+              <Handbag size={17} />
+              <span>Add to bag</span>
+            </>
+          )}
         </div>
       </div>
     </div>

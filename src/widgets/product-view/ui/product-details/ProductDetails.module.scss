@@ -29,11 +29,16 @@
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 
   .header {
-    padding: 16px;
-    height: 56px;
+    padding: 24px 40px;
     display: flex;
     align-items: center;
-    justify-content: end;
+    justify-content: space-between;
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 30px;
+      margin: 0;
+    }
     .icon {
       position: relative;
       height: 24px;
@@ -60,17 +65,99 @@
       flex-direction: column;
       gap: 16px;
 
-      h2 {
-        font-size: 20px;
-        font-weight: 600;
-        line-height: 30px;
-        margin: 0;
-      }
-
       .description {
         font-size: 13px;
         line-height: 22px;
         white-space: pre-wrap;
+        text-transform: capitalize;
+        overflow-wrap: break-word;
+      }
+
+      .features {
+        ul {
+          padding: 0;
+
+          margin: 0;
+          font-size: 14px;
+          line-height: 20px;
+          list-style-type: disc;
+          margin-left: 25px;
+
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+      }
+
+      .dimensions {
+        font-size: 14px;
+        line-height: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .materialDrop {
+        width: 100%;
+        padding: 24px 0;
+        border-top: 1px solid rgb(233, 233, 233);
+        border-bottom: 1px solid rgb(233, 233, 233);
+
+        button {
+          display: flex;
+          justify-content: space-between;
+          cursor: pointer;
+          width: 100%;
+          background-color: #fff;
+          align-items: center;
+          border: none;
+          outline: none;
+          padding: 0;
+
+          p {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+          }
+
+          span {
+            height: 24px;
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: transform 0.3s ease;
+
+            &.open {
+              transform: rotate(180deg);
+            }
+          }
+        }
+
+        .dropSection {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+
+          transition: grid-template-rows 0.3s ease, opacity 0.2s ease,
+            margin 0.3s ease;
+
+          div {
+            font-size: 14px;
+            overflow: hidden;
+            min-height: 0;
+            span {
+              text-transform: capitalize;
+            }
+          }
+        }
+
+        .dropSectionOpen {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          margin-top: 24px;
+        }
       }
     }
   }
@@ -84,6 +171,10 @@
 @media screen and (max-width: 1024px) {
   .productDetails {
     width: 100%;
+
+    .header {
+      padding: 24px 24px;
+    }
 
     .information {
       padding: 0;

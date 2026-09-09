@@ -1,0 +1,122 @@
+.page {
+  min-height: calc(100vh - 80px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+
+  background: #fff;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 28px;
+
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+
+  span {
+    position: relative;
+
+    width: 20px;
+    height: 15px;
+
+    border: 1.5px solid #222;
+    border-radius: 2px;
+
+    &::after {
+      content: "";
+
+      position: absolute;
+      left: 3px;
+      top: 2px;
+
+      width: 10px;
+      height: 10px;
+
+      border-left: 1.5px solid #222;
+      border-bottom: 1.5px solid #222;
+
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+h1 {
+  margin: 0 0 12px;
+
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.7px;
+}
+
+.description {
+  margin: 0;
+
+  color: #777;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.email {
+  margin: 4px 0 0;
+
+  color: #222;
+
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.message {
+  height: 22px;
+
+  margin-top: 16px;
+
+  font-size: 13px;
+  color: #777;
+
+  padding-bottom: 160px;
+}
+
+.messageError {
+  color: #b42318;
+}
+.messageSuccess {
+  color: #18794e;
+}
+
+.hint {
+  margin: 10px 0 0;
+
+  color: #aaa;
+
+  font-size: 12px;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    min-height: calc(100vh - 56px);
+  }
+}
