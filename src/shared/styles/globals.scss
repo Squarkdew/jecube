@@ -25,3 +25,11 @@ img {
 #nprogress .peg {
   box-shadow: none;
 }
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
