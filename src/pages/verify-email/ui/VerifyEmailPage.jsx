@@ -18,6 +18,10 @@ export default function VerifyEmailPage() {
 
   const email = location.state?.email;
 
+  // Получаем страницу, на которую пользователь хотел попасть
+  const params = new URLSearchParams(location.search);
+  const redirect = params.get("redirect") || "/";
+
   const submit = async (value) => {
     if (status === "loading") return;
 
@@ -38,7 +42,9 @@ export default function VerifyEmailPage() {
       setStatus("success");
 
       setTimeout(() => {
-        navigate("/");
+        navigate(redirect, {
+          replace: true,
+        });
       }, 500);
     } catch (error) {
       setStatus("error");
@@ -61,6 +67,7 @@ export default function VerifyEmailPage() {
         <p className={cls.description}>Enter the 6-digit code we sent to</p>
 
         <p className={cls.email}>{email}</p>
+
         <OtpInput
           value={code}
           onChange={handleChange}
@@ -80,7 +87,9 @@ export default function VerifyEmailPage() {
           }`}
         >
           {status === "loading" && "Verifying code..."}
+
           {status === "error" && "Incorrect code. Please try again."}
+
           {status === "success" && "Email verified"}
         </div>
       </div>

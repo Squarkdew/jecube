@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import NavigationMenu from "@/widgets/navigation-menu/ui/NavigationMenu/NavigationMenu";
 import Footer from "@/widgets/footer/ui/Footer";
 import ScrollToTop from "@/shared/lib/scrollToTop/ScrollToTop";
+import SearchPanel from "@/widgets/search-panel/ui/SearchPanel";
 
 export default function MainLayout() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -22,6 +23,8 @@ export default function MainLayout() {
         isMobileOpen={isMobileOpen}
         setIsMobileOpen={setIsMobileOpen}
       />
+
+      <SearchPanel />
 
       <NavigationMenu
         open={isMobileOpen}

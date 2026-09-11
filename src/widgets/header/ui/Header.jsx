@@ -14,6 +14,7 @@ import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import { useMenuNavigation } from "@/widgets/navigation-menu/model/useNavigation";
 import { logout } from "@/features/auth/api/logout";
 import { useCartStore } from "@/entities/cart/model/useCartStore";
+import { useSearchStore } from "@/features/search/model/useSearchStore";
 
 export default function Header({
   transparent = false,
@@ -69,6 +70,8 @@ export default function Header({
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
+  const toggleSearch = useSearchStore((s) => s.toggle);
+
   const handleLogout = async () => {
     try {
       await logout();
@@ -97,6 +100,7 @@ export default function Header({
           className={`${cls.searchIcon} ${
             isMobile && isMobileOpen ? cls.hide : ""
           }`}
+          onClick={toggleSearch}
         >
           <a>
             <Search size={18} strokeWidth={1.75} />

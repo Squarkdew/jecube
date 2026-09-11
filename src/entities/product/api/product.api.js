@@ -11,3 +11,10 @@ export async function getProductBySlug(slug) {
 
   return data;
 }
+
+export const searchApi = {
+  search: (query, signal) =>
+    http
+      .get("/products/search", { params: { q: query }, signal })
+      .then((r) => r.data),
+};

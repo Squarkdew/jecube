@@ -5,6 +5,7 @@ import NavigationMenu from "@/widgets/navigation-menu/ui/NavigationMenu/Navigati
 import React, { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import cls from "./ShopLayout.module.scss";
+import SearchPanel from "@/widgets/search-panel/ui/SearchPanel";
 
 export default function ProductLayout() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -19,6 +20,7 @@ export default function ProductLayout() {
     <>
       <ScrollToTop />
       <Header isMobileOpen={isMobileOpen} setIsMobileOpen={setIsMobileOpen} />
+      <SearchPanel />
 
       <NavigationMenu
         open={isMobileOpen}

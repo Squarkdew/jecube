@@ -1,8 +1,7 @@
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { registerUser } from "../api/register";
 import cls from "./Form.module.scss";
-import { MuiTelInput } from "mui-tel-input";
 import { useState } from "react";
 import Loading from "@/shared/ui/loading/Loading";
 
@@ -18,8 +17,13 @@ export default function RegisterForm() {
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [value, setValue] = useState("");
+
+  // Куда вернуть пользователя после регистрации
+  const params = new URLSearchParams(location.search);
+  const redirect = params.get("redirect") || "/";
 
   const handleChange = (newValue) => {
     setValue(newValue);
@@ -28,11 +32,13 @@ export default function RegisterForm() {
   const submit = async (data) => {
     try {
       setLoading(true);
+
       if (data.password !== data.confirmPassword) {
         setError("confirmPassword", {
           type: "manual",
           message: "Passwords do not match",
         });
+
         return;
       }
 
@@ -40,21 +46,23 @@ export default function RegisterForm() {
 
       await registerUser(registerData);
 
-      navigate("/verify-email", {
+      navigate(`/verify-email?redirect=${encodeURIComponent(redirect)}`, {
         state: {
           email: data.email,
         },
       });
     } catch (error) {
-      if (error.response.data.code === "EMAIL_NOT_VERIFIED") {
-        navigate("/verify-email", {
+      if (error.response?.data?.code === "EMAIL_NOT_VERIFIED") {
+        navigate(`/verify-email?redirect=${encodeURIComponent(redirect)}`, {
           state: {
             email: data.email,
           },
         });
 
         return;
-      } else if (error.response.data.code === "EMAIL_ALREADY_EXISTS") {
+      }
+
+      if (error.response?.data?.code === "EMAIL_ALREADY_EXISTS") {
         setError("root", {
           type: "server",
           message: "An account with this email already exists",
@@ -84,15 +92,15 @@ export default function RegisterForm() {
                 })}
                 placeholder="Enter your email"
               />
+
               {errors.email && <small>{errors.email.message}</small>}
+
               {errors.root && <small>{errors.root.message}</small>}
             </div>
-            <div
-              className={`${cls.input} ${
-                errors.email || errors.confirmPassword ? cls.error : ""
-              }`}
-            >
+
+            <div className={`${cls.input} ${errors.password ? cls.error : ""}`}>
               <span>Password</span>
+
               <input
                 type="password"
                 {...register("password", {
@@ -101,14 +109,17 @@ export default function RegisterForm() {
                 })}
                 placeholder="Enter your password"
               />
+
               {errors.password && <small>{errors.password.message}</small>}
             </div>
+
             <div
               className={`${cls.input} ${
-                errors.email || errors.confirmPassword ? cls.error : ""
+                errors.confirmPassword ? cls.error : ""
               }`}
             >
               <span>Confirm Password</span>
+
               <input
                 type="password"
                 {...register("confirmPassword", {
@@ -117,14 +128,19 @@ export default function RegisterForm() {
                 })}
                 placeholder="Confirm your password"
               />
+
               {errors.confirmPassword && (
                 <small>{errors.confirmPassword.message}</small>
               )}
             </div>
           </div>
+
           <div className={cls.side}>
-            <div className={`${cls.input} ${errors.email ? cls.error : ""}`}>
+            <div
+              className={`${cls.input} ${errors.firstName ? cls.error : ""}`}
+            >
               <span>First Name</span>
+
               <input
                 {...register("firstName", {
                   required: "First name is required",
@@ -132,10 +148,13 @@ export default function RegisterForm() {
                 })}
                 placeholder="Enter your first name"
               />
+
               {errors.firstName && <small>{errors.firstName.message}</small>}
             </div>
-            <div className={`${cls.input} ${errors.email ? cls.error : ""}`}>
+
+            <div className={`${cls.input} ${errors.lastName ? cls.error : ""}`}>
               <span>Last Name</span>
+
               <input
                 {...register("lastName", {
                   required: "Last name is required",
@@ -143,21 +162,13 @@ export default function RegisterForm() {
                 })}
                 placeholder="Enter your last name"
               />
+
               {errors.lastName && <small>{errors.lastName.message}</small>}
             </div>
-            {/* <div className={cls.input}>
-              <span>Phone Number</span>
-              <input
-                type="password"
-                {...register("password")}
-                placeholder="Enter your password"
-              />
-              <MuiTelInput value={value} onChange={handleChange} />
-            </div> */}
           </div>
         </div>
 
-        <button className={cls.button}>
+        <button className={cls.button} disabled={loading}>
           {loading ? (
             <Loading size="24px" thickness={4.6} color="#fff" />
           ) : (

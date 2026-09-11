@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import cls from "./ProductInfo.module.scss";
 import { useNavigate } from "react-router-dom";
 import { formatPrice } from "@/shared/lib/formatPrice";
-import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import Skeleton from "@/shared/ui/skeleton/Skeleton";
 import AddToWishlistButton from "@/features/add-to-wishlist/ui/AddToWishlistButton";

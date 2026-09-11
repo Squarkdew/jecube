@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 
 import { login } from "../api/login";
@@ -24,6 +24,11 @@ export default function LoginForm() {
   const setUser = useAuthStore((state) => state.setUser);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Получаем страницу, на которую пользователь хотел попасть
+  const params = new URLSearchParams(location.search);
+  const redirect = params.get("redirect") || "/";
 
   const submit = async (data) => {
     try {
@@ -37,13 +42,17 @@ export default function LoginForm() {
 
       setUser(me);
 
-      navigate("/");
+      // Возвращаем пользователя туда, куда он изначально хотел
+      navigate(redirect, {
+        replace: true,
+      });
     } catch (error) {
       if (error.status === 400 || error.status === 404) {
         setError("root", {
           type: "server",
           message: "Invalid email or password",
         });
+
         return;
       }
     } finally {
@@ -69,6 +78,7 @@ export default function LoginForm() {
             placeholder="Enter your email"
             autoComplete="username"
           />
+
           {errors.email && <small>{errors.email.message}</small>}
         </div>
 
@@ -90,6 +100,7 @@ export default function LoginForm() {
           />
 
           {errors.root && <small>{errors.root.message}</small>}
+
           {errors.password && <small>{errors.password.message}</small>}
         </div>
 

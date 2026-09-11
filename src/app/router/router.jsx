@@ -14,6 +14,7 @@ import ProductLayout from "../layouts/ProductLayout";
 import WishlistPage from "@/pages/wishlist/ui/WishlistPage";
 import CartPage from "@/pages/cart/ui/CartPage";
 import CheckoutPage from "@/pages/checkout/ui/CheckoutPage";
+import ProtectedRoute from "@/shared/routes/ProtectedRoute";
 
 export function Router() {
   return (
@@ -38,7 +39,9 @@ export function Router() {
         <Route path="/:gender/:category/:type?" element={<CatalogPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/checkout" element={<CheckoutPage />} />
+        </Route>
 
         <Route path="*" element={<ErrorPage status={404} />} />
       </Route>

@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronLeft, Search } from "lucide-react";
 import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import BottomInfoScreen from "../screens/BottomInfoScreen";
+import { useSearchStore } from "@/features/search/model/useSearchStore";
 
 export default function MenuContent({ navigation, open, handleClose }) {
   const {
@@ -23,6 +24,8 @@ export default function MenuContent({ navigation, open, handleClose }) {
   const isMain = screen === "categories";
 
   const isMobile = useIsMobile();
+
+  const toggleSearch = useSearchStore((s) => s.toggle);
 
   const getTitle = () => {
     if (screen === "gender") {
@@ -73,7 +76,10 @@ export default function MenuContent({ navigation, open, handleClose }) {
   return (
     <div className={cls.content}>
       {isMobile && (
-        <div className={`${cls.search} ${open ? cls.open : ""}`}>
+        <div
+          className={`${cls.search} ${open ? cls.open : ""}`}
+          onClick={toggleSearch}
+        >
           <div className={cls.searchBtn}>
             <div className={cls.searchIcon}>
               <Search size={20} />
