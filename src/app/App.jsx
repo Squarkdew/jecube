@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import NProgress from "nprogress";
 import { useInitWishlist } from "@/entities/wishlist/model/useInitWishlist";
 import { useInitCart } from "@/entities/cart/model/useInitCart";
-
+import { Analytics } from "@vercel/analytics/react";
 NProgress.configure({
   showSpinner: false,
 });
@@ -42,6 +42,7 @@ export function App() {
   return (
     <BrowserRouter>
       <Router />
+      <Analytics />
     </BrowserRouter>
   );
 }
