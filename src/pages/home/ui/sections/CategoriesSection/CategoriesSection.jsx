@@ -4,19 +4,19 @@ import { useNavigate } from "react-router-dom";
 
 export default function CategoriesSection() {
   const categories = [
-    { img: "./poster.webp", title: "Women's Bags", url: "/women/bags/" },
+    { img: "./poster.avif", title: "Women's Bags", url: "/women/bags/" },
     {
-      img: "./poster2.jpg",
+      img: "./poster2.avif",
       title: "Eyewear for Her",
       url: "/women/accessories/eyewear/",
     },
     {
-      img: "./poster3.jpg",
+      img: "./poster3.avif",
       title: "Men's Crossbody Bags",
       url: "/men/bags/crossbody/",
     },
     {
-      img: "./poster4.jpg",
+      img: "./poster4.avif",
       title: "Women's Accessories",
       url: "/women/accessories",
     },
