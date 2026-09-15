@@ -9,7 +9,7 @@ export default function HeroSection() {
     <div className={cls.hero}>
       <img
         src={cdn(
-          "https://res.cloudinary.com/dri8oq3st/image/upload/v1789491603/poster_hero2.jpg",
+          "https://res.cloudinary.com/dri8oq3st/image/upload/v1789492078/poster_hero.jpg",
           3000
         )}
         alt=""
