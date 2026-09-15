@@ -1,7 +1,10 @@
 .main {
+  position: relative;
+  z-index: 3;
   padding: 48px 4.6875vw 80px;
-
   font-family: "Sora", serif;
+  background-color: #fff;
+  height: 100dvh;
 
   .text {
     text-align: center;
@@ -20,15 +23,12 @@
     .category {
       cursor: pointer;
       .title {
-        padding: 16px 0px 12px;
+        padding: 16px 0 12px;
         text-align: center;
         font-size: 15px;
       }
-
-      .img {
-        img {
-          aspect-ratio: 4 / 5;
-        }
+      .img img {
+        aspect-ratio: 4 / 5;
       }
     }
   }
@@ -37,10 +37,8 @@
 @media (max-width: 960px) {
   .categories {
     gap: 16px !important;
-
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
-
   .text {
     font-size: 24px !important;
   }

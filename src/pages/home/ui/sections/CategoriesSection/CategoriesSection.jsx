@@ -1,27 +1,25 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import cls from "./CategoriesSection.module.scss";
 import { useNavigate } from "react-router-dom";
-import { cdn } from "@/shared/lib/image/cdn";
 import ImageSkeleton from "@/shared/ui/image-skeleton/ImageSkeleton";
 
-export default function CategoriesSection() {
+const CategoriesSection = forwardRef(function CategoriesSection(_, ref) {
   const categories = [
     {
       url: "https://res.cloudinary.com/dri8oq3st/image/upload/v1789489683/poster_women.jpg",
       title: "Women",
       navigate: "/women/bags/",
     },
-
     {
       url: "https://res.cloudinary.com/dri8oq3st/image/upload/v1789489592/poster_men.jpg",
       title: "Men",
       navigate: "/men/bags/crossbody/",
     },
   ];
-
   const navigate = useNavigate();
+
   return (
-    <div className={cls.main}>
+    <div className={cls.main} ref={ref}>
       <div className={cls.text}>Shop by Category</div>
       <div className={cls.categories}>
         {categories.map((el, i) => (
@@ -33,7 +31,6 @@ export default function CategoriesSection() {
             <div className={cls.img}>
               <ImageSkeleton
                 className={cls.image}
-                // src={s.url}
                 url={el.url}
                 loading="eager"
                 draggable={false}
@@ -46,4 +43,6 @@ export default function CategoriesSection() {
       </div>
     </div>
   );
-}
+});
+
+export default CategoriesSection;
