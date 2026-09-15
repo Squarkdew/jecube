@@ -88,6 +88,7 @@ export default function SubcategorySection({ catHeight }) {
             className={cls.image}
             style={{ transform: `scale(${imageScale})` }}
           />
+          <div className={cls.overlay} />
           <div
             className={cls.content}
             style={{

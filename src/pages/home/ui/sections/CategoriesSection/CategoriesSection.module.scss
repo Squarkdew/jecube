@@ -5,6 +5,9 @@
   font-family: "Sora", serif;
   background-color: #fff;
   height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
   .text {
     text-align: center;

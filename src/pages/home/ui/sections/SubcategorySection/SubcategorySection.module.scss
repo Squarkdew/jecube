@@ -26,6 +26,7 @@
     object-fit: cover;
     object-position: center;
     will-change: transform;
+    overflow-clip-margin: unset;
   }
 
   .overlay {
