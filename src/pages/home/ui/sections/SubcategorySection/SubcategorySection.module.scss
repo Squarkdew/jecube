@@ -108,6 +108,7 @@
       border: 0;
 
       color: #fff;
+      padding: 7px 0px;
 
       font-family: "Sora", sans-serif;
       font-size: 11px;
@@ -126,7 +127,7 @@
         position: absolute;
         left: 0;
         right: 0;
-        bottom: -7px;
+        bottom: 0;
 
         height: 1px;
 
@@ -139,7 +140,7 @@
       }
 
       &:hover::after {
-        transform: scaleX(0.45);
+        transform: scaleX(0);
       }
     }
   }
