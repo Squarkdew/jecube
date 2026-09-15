@@ -13,7 +13,7 @@ const CategoriesSection = forwardRef(function CategoriesSection(_, ref) {
     {
       url: "https://res.cloudinary.com/dri8oq3st/image/upload/v1789489592/poster_men.jpg",
       title: "Men",
-      navigate: "/men/bags/crossbody/",
+      navigate: "/men/bags/",
     },
   ];
   const navigate = useNavigate();
