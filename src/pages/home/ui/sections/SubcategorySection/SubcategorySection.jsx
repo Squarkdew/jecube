@@ -97,15 +97,15 @@ export default function SubcategorySection({ catHeight }) {
             }}
           >
             <span className={cls.eyebrow}>THE COLLECTION</span>
-            <h2 className={cls.title}>Tote Bags</h2>
+            <h2 className={cls.title}>Shopper Bags</h2>
             <p className={cls.text}>
               Made for what matters. Designed for every day.
             </p>
             <button
               className={cls.button}
-              onClick={() => navigate("/women/bags/tote/")}
+              onClick={() => navigate("/women/bags/shopper/")}
             >
-              Explore Totes
+              Explore Shoppers
             </button>
           </div>
         </div>
