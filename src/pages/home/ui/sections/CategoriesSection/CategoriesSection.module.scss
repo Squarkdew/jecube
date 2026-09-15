@@ -1,13 +1,9 @@
 .main {
   position: relative;
   z-index: 3;
-  padding: 48px 4.6875vw 80px;
+  padding: 48px 4.6875vw;
   font-family: "Sora", serif;
   background-color: #fff;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 
   .text {
     text-align: center;
