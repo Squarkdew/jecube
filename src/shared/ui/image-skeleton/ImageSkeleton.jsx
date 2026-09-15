@@ -8,12 +8,7 @@ export default function ImageSkeleton({
   className,
   ...props
 }) {
-  const [loaded, setLoaded] = useState(() => {
-    const img = new Image();
-    img.src = cdn(url, 1000);
-
-    return img.complete;
-  });
+  const [loaded, setLoaded] = useState(false);
 
   return (
     <div className={cls.wrapper}>
@@ -30,7 +25,7 @@ export default function ImageSkeleton({
             ${cdn(url, 400)} 400w,
             ${cdn(url, 800)} 800w,
             ${cdn(url, 1200)} 1200w,
-            ${cdn(url, 1600)} 1600w
+            ${cdn(url, 1600)} 1600w,
                 `}
         alt={alt}
         className={className}
