@@ -10,7 +10,7 @@ export default function HeroSection() {
       <img
         src={cdn(
           "https://res.cloudinary.com/dri8oq3st/image/upload/v1789491603/poster_hero2.jpg",
-          1920
+          3000
         )}
         alt=""
         fetchPriority="high"
