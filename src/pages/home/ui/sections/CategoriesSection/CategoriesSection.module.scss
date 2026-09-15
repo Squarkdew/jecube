@@ -12,8 +12,10 @@
 
   .categories {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    max-width: 750px;
+    margin: 0 auto;
 
     .category {
       cursor: pointer;
@@ -34,6 +36,8 @@
 
 @media (max-width: 960px) {
   .categories {
+    gap: 16px !important;
+
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 

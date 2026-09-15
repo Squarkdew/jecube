@@ -1,24 +1,21 @@
 import React from "react";
 import cls from "./CategoriesSection.module.scss";
 import { useNavigate } from "react-router-dom";
+import { cdn } from "@/shared/lib/image/cdn";
+import ImageSkeleton from "@/shared/ui/image-skeleton/ImageSkeleton";
 
 export default function CategoriesSection() {
   const categories = [
-    { img: "./poster.avif", title: "Women's Bags", url: "/women/bags/" },
     {
-      img: "./poster2.avif",
-      title: "Eyewear for Her",
-      url: "/women/accessories/eyewear/",
+      url: "https://res.cloudinary.com/dri8oq3st/image/upload/v1789489683/poster_women.jpg",
+      title: "Women",
+      navigate: "/women/bags/",
     },
+
     {
-      img: "./poster3.avif",
-      title: "Men's Crossbody Bags",
-      url: "/men/bags/crossbody/",
-    },
-    {
-      img: "./poster4.avif",
-      title: "Women's Accessories",
-      url: "/women/accessories",
+      url: "https://res.cloudinary.com/dri8oq3st/image/upload/v1789489592/poster_men.jpg",
+      title: "Men",
+      navigate: "/men/bags/crossbody/",
     },
   ];
 
@@ -30,11 +27,18 @@ export default function CategoriesSection() {
         {categories.map((el, i) => (
           <div
             className={cls.category}
-            onClick={() => navigate(el.url)}
+            onClick={() => navigate(el.navigate)}
             key={i}
           >
             <div className={cls.img}>
-              <img src={el.img} alt="" />
+              <ImageSkeleton
+                className={cls.image}
+                // src={s.url}
+                url={el.url}
+                loading="eager"
+                draggable={false}
+                fetchPriority="high"
+              />
             </div>
             <div className={cls.title}>{el.title}</div>
           </div>

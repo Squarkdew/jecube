@@ -2,7 +2,12 @@ import { useState } from "react";
 import cls from "./ImageSkeleton.module.scss";
 import { cdn } from "@/shared/lib/image/cdn";
 
-export default function ImageSkeleton({ url, alt, className, ...props }) {
+export default function ImageSkeleton({
+  url,
+  alt = "JE CUBE",
+  className,
+  ...props
+}) {
   const [loaded, setLoaded] = useState(() => {
     const img = new Image();
     img.src = cdn(url, 1000);
