@@ -28,6 +28,19 @@
     will-change: transform;
   }
 
+  .overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.38) 0%,
+        rgba(0, 0, 0, 0.08) 45%,
+        rgba(0, 0, 0, 0) 75%
+      ),
+      linear-gradient(to top, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 45%);
+  }
+
   .content {
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     position: absolute;
@@ -133,6 +146,15 @@
 
 @media (max-width: 960px) {
   .subcategory {
+    .overlay {
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.12) 55%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
     .content {
       left: 24px;
       right: 24px;
