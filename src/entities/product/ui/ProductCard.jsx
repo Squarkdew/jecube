@@ -30,18 +30,12 @@ export function ProductCard({ product }) {
           <span className={cls.price}>{formatPrice(variant.price)}</span>
         </div>
 
-        {colors.length > 1 && (
+        {colors && (
           <div className={cls.colors}>
             {colors.map((color) => {
-              const isActive = color.id === variant.colorId;
-
               return (
-                <div
-                  key={color.id}
-                  className={`${cls.colorItem} ${isActive ? cls.active : ""}`}
-                >
+                <div key={color.id} className={cls.color}>
                   <ColorDot color={color.hex} />
-                  <span className={cls.bar} />
                 </div>
               );
             })}
