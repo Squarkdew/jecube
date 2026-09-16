@@ -1,45 +1,48 @@
 import { formatPrice } from "@/shared/lib/formatPrice";
 import cls from "./ProductCard.module.scss";
+import { useMemo, useState } from "react";
+import VariantColorSelector from "@/features/select-product-variant/ui/VariantColorSelector";
 import ImageCarousel from "@/shared/ui/image-carousel/ImageCarousel";
-import ColorDot from "@/shared/ui/color-dot/ColorDot";
 import { useNavigate } from "react-router-dom";
 
 export function ProductCard({ product }) {
+  const { variants } = product;
+
   const navigate = useNavigate();
 
-  const { variant, colors = [] } = product;
+  const [selectedVariantId, setSelectedVariantId] = useState(variants?.[0]?.id);
+
+  const activeVariant = useMemo(
+    () => variants.find((v) => v.id === selectedVariantId) ?? variants[0],
+    [variants, selectedVariantId]
+  );
 
   return (
     <article
       className={cls.card}
-      onClick={() => navigate(`/products/${product.slug}/${variant.sku}`)}
+      onClick={() => navigate(`/products/${product.slug}/${activeVariant.sku}`)}
     >
       <div className={cls.imageWrap}>
         <ImageCarousel
-          images={variant?.images || []}
+          images={activeVariant?.images || []}
           altFallback={product.name}
           showArrowsOnHover
-          resetKey={variant?.id}
+          resetKey={activeVariant?.id}
         />
       </div>
 
       <div className={cls.body}>
         <div>
           <h3 className={cls.title}>{product.name}</h3>
-
-          <span className={cls.price}>{formatPrice(variant.price)}</span>
         </div>
-
-        {colors && (
-          <div className={cls.colors}>
-            {colors.map((color) => {
-              return (
-                <div key={color.id} className={cls.color}>
-                  <ColorDot color={color.hex} />
-                </div>
-              );
-            })}
-          </div>
+        {variants.length > 1 ? (
+          <VariantColorSelector
+            variants={variants}
+            selectedId={selectedVariantId}
+            onSelect={setSelectedVariantId}
+          />
+        ) : (
+          ""
         )}
       </div>
     </article>
