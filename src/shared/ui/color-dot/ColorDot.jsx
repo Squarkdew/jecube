@@ -1,4 +1,10 @@
+import { getColorBackground } from "@/shared/lib/color/getColorBackground";
 import cls from "./ColorDot.module.scss";
-export default function ColorDot({ color }) {
-  return <div className={cls.dot} style={{ backgroundColor: color }}></div>;
+export default function ColorDot({ colors }) {
+  return (
+    <div
+      className={cls.dot}
+      style={{ background: getColorBackground(colors) }}
+    ></div>
+  );
 }

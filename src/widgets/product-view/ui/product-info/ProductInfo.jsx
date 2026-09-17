@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import cls from "./ProductInfo.module.scss";
 import { useNavigate } from "react-router-dom";
 import { formatPrice } from "@/shared/lib/formatPrice";
@@ -6,6 +6,7 @@ import { useIsMobile } from "@/shared/hooks/useIsMobile";
 import Skeleton from "@/shared/ui/skeleton/Skeleton";
 import AddToWishlistButton from "@/features/add-to-wishlist/ui/AddToWishlistButton";
 import AddToCartButton from "@/features/add-to-cart/ui/AddToCartButton";
+import { getColorBackground } from "@/shared/lib/color/getColorBackground";
 
 export default function ProductInfo({
   loading,
@@ -18,6 +19,7 @@ export default function ProductInfo({
   const isMobile = useIsMobile();
 
   const remainingCount = Math.max((product?.variants?.length || 0) - 2, 0);
+
   return (
     <div className={cls.main}>
       <div className={cls.info}>
@@ -31,6 +33,7 @@ export default function ProductInfo({
               {loading ? <Skeleton /> : formatPrice(selectedVariant?.price)}
             </div>
           </div>
+
           {loading ? null : isMobile ? (
             <div
               className={`${cls.variantSwitcher} ${isOpen ? cls.isOpen : ""}`}
@@ -53,12 +56,13 @@ export default function ProductInfo({
                       <div
                         className={cls.circle}
                         style={{
-                          backgroundColor: el.color.hex,
+                          background: getColorBackground(el?.colors),
                         }}
-                      ></div>
+                      />
                     </div>
                   </div>
                 ))}
+
                 {remainingCount > 0 && (
                   <div className={cls.moreVariants}>+{remainingCount}</div>
                 )}
@@ -77,6 +81,7 @@ export default function ProductInfo({
             </div>
           )}
         </div>
+
         <div className={cls.interactions}>
           <div
             className={`${cls.switcher} ${
@@ -89,10 +94,11 @@ export default function ProductInfo({
               <>
                 <div className={cls.selectedColor}>
                   <div>COLOR:</div>
-                  <span>{selectedVariant?.color.name}</span>
+                  <span>{selectedVariant?.colors?.[0]?.name}</span>
                 </div>
+
                 <div className={cls.colors}>
-                  {product?.variants.map((el) => (
+                  {product?.variants?.map((el) => (
                     <div className={cls.circleSection} key={el.id}>
                       <div
                         className={cls.rounded}
@@ -109,9 +115,9 @@ export default function ProductInfo({
                         <div
                           className={cls.circle}
                           style={{
-                            backgroundColor: el.color.hex,
+                            background: getColorBackground(el?.colors),
                           }}
-                        ></div>
+                        />
                       </div>
                     </div>
                   ))}
@@ -119,15 +125,18 @@ export default function ProductInfo({
               </>
             )}
           </div>
+
           <div className={cls.addButton}>
             <AddToCartButton variantId={selectedVariant?.id} />
           </div>
+
           <div className={cls.details}>
             {loading ? (
               <Skeleton />
             ) : (
               <>
                 <div className={cls.text}>{product?.description}</div>
+
                 <div
                   className={cls.openInfoBtn}
                   onClick={() => setIsDetailsOpen(true)}

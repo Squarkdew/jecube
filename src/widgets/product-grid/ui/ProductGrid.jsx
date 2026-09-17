@@ -1,4 +1,3 @@
-import Loading from "@/shared/ui/loading/Loading";
 import cls from "./ProductGrid.module.scss";
 import { ProductCard } from "@/entities/product";
 import ProductEmpty from "@/widgets/product-empty/ui/ProductEmpty";
@@ -17,12 +16,23 @@ export function ProductGrid({ products, productLoading, onResent }) {
               <div className={cls.imgSkeleton}>
                 <Skeleton />
               </div>
+
               <div className={cls.titleSkeleton}>
                 <Skeleton />
               </div>
             </div>
           ))
-        : products.map((p) => <ProductCard key={p.id} product={p} />)}
+        : products.flatMap((product) =>
+            (product.variants || [])
+              .filter((variant) => variant.status === "active")
+              .map((variant) => (
+                <ProductCard
+                  key={variant.id}
+                  product={product}
+                  variant={variant}
+                />
+              ))
+          )}
     </section>
   );
 }

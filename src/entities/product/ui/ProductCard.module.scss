@@ -41,9 +41,16 @@
   font-size: 13px;
 }
 
-.сolors {
+.colors {
   display: flex;
   align-items: center;
+  gap: 4px;
+}
+
+.moreColors {
+  font-size: 11px;
+  line-height: 13px;
+  color: #000;
 }
 
 .сolor {

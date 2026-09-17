@@ -15,14 +15,14 @@ export default function VariantColorSelector({
         return (
           <div
             key={v.id}
-            type="button"
             className={`${cls.item} ${isActive ? cls.active : ""}`}
             onClick={(e) => {
               e.stopPropagation();
               onSelect(v.id);
             }}
           >
-            <ColorDot color={v.color.hex} />
+            <ColorDot colors={v.colors} />
+
             <span className={cls.bar} />
           </div>
         );
