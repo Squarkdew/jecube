@@ -20,6 +20,11 @@ export default function ProductInfo({
 
   const remainingCount = Math.max((product?.variants?.length || 0) - 2, 0);
 
+  const colorName = selectedVariant?.colors
+    ?.map((color) => color.name)
+    .filter(Boolean)
+    .join(" / ");
+
   return (
     <div className={cls.main}>
       <div className={cls.info}>
@@ -94,7 +99,13 @@ export default function ProductInfo({
               <>
                 <div className={cls.selectedColor}>
                   <div>COLOR:</div>
-                  <span>{selectedVariant?.colors?.[0]?.name}</span>
+                  <span>
+                    {selectedVariant?.colors?.length > 1
+                      ? selectedVariant.colors
+                          .map((color) => color.name)
+                          .join(" / ")
+                      : selectedVariant?.colors?.[0]?.name}
+                  </span>
                 </div>
 
                 <div className={cls.colors}>
