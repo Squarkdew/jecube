@@ -58,7 +58,11 @@ export default function CartItemCard({ item }) {
             </div>
             <div className={cls.color}>
               <div>Color:</div>
-              <div className={cls.colorTitle}>{item.color.name}</div>
+              <div className={cls.colorTitle}>
+                {item?.colors?.length > 1
+                  ? item.colors.map((color) => color.name).join(" / ")
+                  : item?.colors?.[0]?.name}
+              </div>
             </div>
             <div className={cls.viewDetails}>
               <span>View Details</span>
