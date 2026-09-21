@@ -37,8 +37,6 @@ export default function ProductMobile({
           selectedVariant={selectedVariant}
           setIsDetailsOpen={setIsDetailsOpen}
         />
-
-        <Footer />
       </ProductBottomSheet>
     </div>
   );

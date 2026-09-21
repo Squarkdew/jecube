@@ -27,6 +27,7 @@ export default function ProductLayout() {
         onClose={() => setIsMobileOpen(false)}
       />
       <Outlet />
+      <Footer />
     </>
   );
 }

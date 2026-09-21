@@ -21,8 +21,6 @@ export default function ProductDesktop({
           setIsDetailsOpen={setIsDetailsOpen}
         />
       </div>
-
-      <Footer />
     </div>
   );
 }
