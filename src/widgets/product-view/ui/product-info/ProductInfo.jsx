@@ -98,7 +98,9 @@ export default function ProductInfo({
             ) : (
               <>
                 <div className={cls.selectedColor}>
-                  <div>COLOR:</div>
+                  <div>{`${
+                    selectedVariant?.colors?.length > 1 ? "COLORS:" : "COLOR:"
+                  }`}</div>
                   <span>
                     {selectedVariant?.colors?.length > 1
                       ? selectedVariant.colors
