@@ -1,4 +1,4 @@
-import React, { useState, useRef, useLayoutEffect } from "react";
+import React, { useState } from "react";
 import cls from "./ProductDetails.module.scss";
 import { ChevronDown, X } from "lucide-react";
 
@@ -10,17 +10,8 @@ export default function ProductDetails({
 }) {
   const [isMaterialOpen, setIsMaterialOpen] = useState(false);
 
-  const dropContentRef = useRef(null);
-  const [dropHeight, setDropHeight] = useState(0);
-
   const dimensions = product?.dimensions ?? {};
   const features = product?.features ?? [];
-
-  useLayoutEffect(() => {
-    if (dropContentRef.current) {
-      setDropHeight(dropContentRef.current.scrollHeight);
-    }
-  }, [isMaterialOpen, selectedVariant?.material?.name]);
 
   return (
     <>
@@ -93,11 +84,8 @@ export default function ProductDetails({
                 className={`${cls.dropSection} ${
                   isMaterialOpen ? cls.dropOpen : ""
                 }`}
-                style={{
-                  height: isMaterialOpen ? dropHeight : 0,
-                }}
               >
-                <div ref={dropContentRef} className={cls.dropSectionInner}>
+                <div className={cls.dropSectionInner}>
                   Main material:{" "}
                   <span>{selectedVariant?.material?.name ?? ""}</span>
                 </div>
