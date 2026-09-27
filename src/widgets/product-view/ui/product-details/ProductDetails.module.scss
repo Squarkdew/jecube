@@ -8,49 +8,69 @@
   z-index: 101;
 }
 
-.active {
+.overlayActive {
   opacity: 1;
   pointer-events: auto;
 }
 
 .productDetails {
   font-family: "Sora", serif;
+
   z-index: 102;
   position: fixed;
+
   top: 0;
   right: 0;
+
   width: 50%;
   max-width: 100%;
   height: 100dvh;
+
   background: white;
+
   transform: translateX(100%);
+
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1);
 
-  // .header, .information — без изменений
+  transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1);
 
   .header {
     padding: 24px 40px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     h2 {
       font-size: 20px;
       font-weight: 600;
       line-height: 30px;
+
       margin: 0;
     }
+
     .icon {
       position: relative;
+
       height: 24px;
+
       cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
       &::before {
         content: "";
+
         position: absolute;
+
         top: 50%;
         left: 50%;
+
         transform: translate(-50%, -50%);
+
         height: 40px;
         width: 40px;
         min-width: 40px;
@@ -59,10 +79,11 @@
   }
 
   .information {
-    padding: 0px 40px;
+    padding: 0 40px;
 
     .mainInfo {
       padding: 0;
+
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -70,20 +91,24 @@
       .description {
         font-size: 13px;
         line-height: 22px;
+
         white-space: pre-wrap;
         text-transform: capitalize;
+
         overflow-wrap: break-word;
       }
 
       .features {
         ul {
           padding: 0;
-
           margin: 0;
+
+          margin-left: 25px;
+
           font-size: 14px;
           line-height: 20px;
+
           list-style-type: disc;
-          margin-left: 25px;
 
           display: flex;
           flex-direction: column;
@@ -94,6 +119,7 @@
       .dimensions {
         font-size: 14px;
         line-height: 20px;
+
         display: flex;
         flex-direction: column;
         gap: 2px;
@@ -101,73 +127,90 @@
 
       .materialDrop {
         width: 100%;
+
         padding: 24px 0;
+
         border-top: 1px solid rgb(233, 233, 233);
         border-bottom: 1px solid rgb(233, 233, 233);
 
         button {
           display: flex;
-          justify-content: space-between;
-          cursor: pointer;
-          width: 100%;
-          background-color: #fff;
           align-items: center;
+          justify-content: space-between;
+
+          width: 100%;
+
+          padding: 0;
+
+          background-color: #fff;
+
           border: none;
           outline: none;
-          padding: 0;
+
           color: #000;
+
+          cursor: pointer;
 
           p {
             margin: 0;
+
             font-size: 15px;
             font-weight: 500;
           }
 
           span {
-            height: 24px;
             width: 24px;
+            height: 24px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             color: #000;
 
-            transition: transform 0.3s ease;
+            transition: transform 0.25s ease;
 
-            &.open {
-              transform: rotate(180deg);
+            svg {
+              width: 20px;
+              height: 20px;
             }
+          }
+
+          .chevronOpen {
+            transform: rotate(180deg);
           }
         }
 
         .dropSection {
-          display: grid;
-          grid-template-rows: 0fr;
+          overflow: hidden;
+
+          height: 0;
+
           opacity: 0;
 
-          transition: grid-template-rows 0.3s ease, opacity 0.2s ease,
-            margin 0.3s ease;
+          transition: height 0.25s ease, opacity 0.2s ease;
 
-          div {
+          .dropSectionInner {
+            padding-top: 24px;
+
             font-size: 14px;
-            overflow: hidden;
-            min-height: 0;
+            line-height: 20px;
+
             span {
               text-transform: capitalize;
             }
           }
         }
 
-        .dropSectionOpen {
-          grid-template-rows: 1fr;
+        .dropOpen {
           opacity: 1;
-          margin-top: 24px;
         }
       }
     }
   }
 }
 
-.open {
+.productDetailsOpen {
   transform: translateX(0);
 }
 
@@ -176,7 +219,7 @@
     width: 100%;
 
     .header {
-      padding: 24px 24px;
+      padding: 24px;
     }
 
     .information {

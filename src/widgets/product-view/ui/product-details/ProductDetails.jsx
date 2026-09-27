@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useLayoutEffect } from "react";
 import cls from "./ProductDetails.module.scss";
 import { ChevronDown, X } from "lucide-react";
 
@@ -10,17 +10,30 @@ export default function ProductDetails({
 }) {
   const [isMaterialOpen, setIsMaterialOpen] = useState(false);
 
+  const dropContentRef = useRef(null);
+  const [dropHeight, setDropHeight] = useState(0);
+
   const dimensions = product?.dimensions ?? {};
   const features = product?.features ?? [];
+
+  useLayoutEffect(() => {
+    if (dropContentRef.current) {
+      setDropHeight(dropContentRef.current.scrollHeight);
+    }
+  }, [isMaterialOpen, selectedVariant?.material?.name]);
 
   return (
     <>
       <div
-        className={`${cls.overlay} ${open ? cls.active : ""}`}
+        className={`${cls.overlay} ${open ? cls.overlayActive : ""}`}
         onClick={() => setIsDetailsOpen(false)}
       />
 
-      <div className={`${cls.productDetails} ${open ? cls.open : ""}`}>
+      <div
+        className={`${cls.productDetails} ${
+          open ? cls.productDetailsOpen : ""
+        }`}
+      >
         <div className={cls.header}>
           <h2>Product details</h2>
 
@@ -71,17 +84,20 @@ export default function ProductDetails({
               >
                 <p>Materials</p>
 
-                <span className={isMaterialOpen ? cls.open : ""}>
+                <span className={isMaterialOpen ? cls.chevronOpen : ""}>
                   <ChevronDown />
                 </span>
               </button>
 
               <div
                 className={`${cls.dropSection} ${
-                  isMaterialOpen ? cls.dropSectionOpen : ""
+                  isMaterialOpen ? cls.dropOpen : ""
                 }`}
+                style={{
+                  height: isMaterialOpen ? dropHeight : 0,
+                }}
               >
-                <div>
+                <div ref={dropContentRef} className={cls.dropSectionInner}>
                   Main material:{" "}
                   <span>{selectedVariant?.material?.name ?? ""}</span>
                 </div>
