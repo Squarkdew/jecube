@@ -42,7 +42,13 @@ export default function CartItemCard({ item }) {
   return (
     <div className={cls.card}>
       <div className={cls.image}>
-        <img src={item?.images[0]?.url} alt="" />
+        <img
+          src={
+            item?.images?.find((image) => image.isMain)?.url ||
+            item?.images?.[0]?.url
+          }
+          alt=""
+        />
       </div>
 
       <div className={cls.content}>

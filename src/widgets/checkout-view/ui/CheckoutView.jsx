@@ -360,6 +360,15 @@ export default function CheckoutView() {
             </div>
           </section>
 
+          <div className={cls.madeToOrderNotice}>
+            <div className={cls.noticeTitle}>Made to order</div>
+
+            <p>
+              Each bag is made to order. Please allow additional time for
+              production before your order is ready for delivery or pick-up.
+            </p>
+          </div>
+
           <button type="submit" className={cls.submit}>
             {isLoading ? <Loading size="20px" color="#fff" /> : "Place order"}
           </button>

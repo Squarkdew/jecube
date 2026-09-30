@@ -31,6 +31,26 @@
   }
 }
 
+.madeToOrderNotice {
+  margin-bottom: 32px;
+  padding: 16px 18px;
+  background: #f7f7f7;
+
+  .noticeTitle {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #111;
+  }
+
+  p {
+    margin: 0;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
 /* =========================
    SWITCHER
 ========================= */

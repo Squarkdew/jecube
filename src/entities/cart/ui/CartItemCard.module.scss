@@ -10,6 +10,7 @@
       -o-object-fit: cover;
       object-fit: cover;
       height: 100%;
+      overflow-clip-margin: unset;
 
       width: 100%;
     }

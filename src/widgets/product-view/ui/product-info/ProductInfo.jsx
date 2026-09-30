@@ -140,7 +140,10 @@ export default function ProductInfo({
           </div>
 
           <div className={cls.addButton}>
-            <AddToCartButton variantId={selectedVariant?.id} />
+            <AddToCartButton
+              variantId={selectedVariant?.id}
+              disabled={loading}
+            />
           </div>
 
           <div className={cls.details}>

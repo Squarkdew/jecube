@@ -1,192 +1,308 @@
-.pinWrap {
-  position: relative;
-  z-index: 1;
-}
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap");
 
-.sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-}
+.wrap {
+  // >>> НАЧАЛЬНАЯ ШИРИНА БЛОКА (доля от ширины экрана): 0.9 = 90%, 0.8 = 80% и т.д.
+  --start: 0.9;
+  // >>> СКРУГЛЕНИЕ ВЕРХНИХ УГЛОВ в начале
+  --radius: 36px;
 
-.subcategory {
+  // обновляется из JS: 0 -> 1
+  --expand: 0;
+  // текущая ширина как число: от --start до 1
+  --w: calc(var(--start) + (1 - var(--start)) * var(--expand));
+
   position: relative;
   width: 100%;
-  height: 100%;
-  background: #fff;
   overflow: hidden;
+}
 
-  .image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    will-change: transform;
-    overflow-clip-margin: unset;
+// Карточка ВСЕГДА шириной 100% — ничего не растягивается и не пересчитывается.
+// Меняется только видимая область: clip-path «обрезает» её по бокам
+// (от --start до 100%) и скругляет верхние углы.
+.card {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #1a1a1a;
+  clip-path: inset(
+    0 calc((1 - var(--w)) * 50%) 0 calc((1 - var(--w)) * 50%) round
+      calc(var(--radius) * (1 - var(--expand)))
+      calc(var(--radius) * (1 - var(--expand))) 0 0
+  );
+  will-change: clip-path;
+  display: flex;
+  align-items: center;
+}
+
+// Картинка всегда одного размера: на всю ширину экрана и высоту блока
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none; // на случай глобального img { max-width: 100% }
+  object-fit: cover;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.content {
+  padding-top: 70px;
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  width: min(90%, 700px);
+  text-align: center;
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(42px, 5vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.text {
+  margin: 18px auto 28px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.button {
+  height: 52px;
+  padding: 0 40px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.45s ease, color 0.45s ease;
+
+  &:hover {
+    background: #fff;
+    color: #111;
   }
 
-  .overlay {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.38) 0%,
-        rgba(0, 0, 0, 0.08) 45%,
-        rgba(0, 0, 0, 0) 75%
-      ),
-      linear-gradient(to top, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 45%);
-  }
-
-  .content {
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
-    position: absolute;
-
-    left: clamp(32px, 7vw, 110px);
-    bottom: clamp(40px, 9vh, 100px);
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    color: #fff;
-
-    padding: 0;
-    max-width: 460px;
-
-    will-change: transform, opacity;
-
-    .eyebrow {
-      margin: 0 0 16px;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
-      font-family: "Sora", sans-serif;
-      font-size: 10px;
-      font-weight: 400;
-
-      letter-spacing: 3px;
-      text-transform: uppercase;
-
-      opacity: 0.7;
-    }
-
-    .title {
-      margin: 0 0 14px;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
-      font-family: "Sora", sans-serif;
-      font-size: clamp(42px, 5vw, 72px);
-      line-height: 0.95;
-
-      font-weight: 300;
-      letter-spacing: -2px;
-    }
-
-    .text {
-      max-width: 340px;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
-      margin: 0 0 26px;
-
-      font-family: "Sora", sans-serif;
-      font-size: 13px;
-      line-height: 1.7;
-      font-weight: 300;
-
-      opacity: 0.8;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
-      padding: 0;
-
-      background: transparent;
-      border: 0;
-
-      color: #fff;
-      padding: 7px 0px;
-
-      font-family: "Sora", sans-serif;
-      font-size: 11px;
-      font-weight: 400;
-
-      letter-spacing: 2px;
-      text-transform: uppercase;
-
-      cursor: pointer;
-
-      position: relative;
-
-      &::after {
-        content: "";
-
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-
-        height: 1px;
-
-        background: #fff;
-
-        transform-origin: left;
-        transform: scaleX(1);
-
-        transition: transform 0.35s ease;
-      }
-
-      &:hover::after {
-        transform: scaleX(0);
-      }
-    }
+  &:focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: 4px;
   }
 }
 
-@media (max-width: 960px) {
-  .subcategory {
-    .overlay {
-      background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.55) 0%,
-        rgba(0, 0, 0, 0.12) 55%,
-        rgba(0, 0, 0, 0) 100%
-      );
-    }
-
-    .content {
-      left: 24px;
-      right: 24px;
-      bottom: 44px;
-
-      max-width: none;
-
-      .eyebrow {
-        font-size: 9px;
-        letter-spacing: 2.5px;
-        margin-bottom: 12px;
-      }
-
-      .title {
-        font-size: 42px;
-        letter-spacing: -1.5px;
-        margin-bottom: 12px;
-      }
-
-      .text {
-        max-width: 290px;
-        font-size: 12px;
-        line-height: 1.65;
-        margin-bottom: 22px;
-      }
-
-      .button {
-        font-size: 10px;
-        letter-spacing: 1.8px;
-      }
-    }
+@media (max-width: 600px) {
+  .wrap {
+    --radius: 24px;
   }
 }
+
+// .pinWrap {
+//   position: relative;
+//   z-index: 1;
+// }
+
+// .sticky {
+//   position: sticky;
+//   top: 0;
+//   height: 100vh;
+//   height: 100dvh;
+//   overflow: hidden;
+// }
+
+// .subcategory {
+//   position: relative;
+//   width: 100%;
+//   height: 100%;
+//   background: #fff;
+//   overflow: hidden;
+
+//   .image {
+//     position: absolute;
+//     inset: 0;
+//     width: 100%;
+//     height: 100%;
+//     object-fit: cover;
+//     object-position: center;
+//     will-change: transform;
+//     overflow-clip-margin: unset;
+//   }
+
+//   .overlay {
+//     position: absolute;
+//     inset: 0;
+
+//     background: linear-gradient(
+//         90deg,
+//         rgba(0, 0, 0, 0.38) 0%,
+//         rgba(0, 0, 0, 0.08) 45%,
+//         rgba(0, 0, 0, 0) 75%
+//       ),
+//       linear-gradient(to top, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 45%);
+//   }
+
+//   .content {
+//     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+//     position: absolute;
+
+//     left: clamp(32px, 7vw, 110px);
+//     bottom: clamp(40px, 9vh, 100px);
+
+//     display: flex;
+//     flex-direction: column;
+//     align-items: flex-start;
+
+//     color: #fff;
+
+//     padding: 0;
+//     max-width: 460px;
+
+//     will-change: transform, opacity;
+
+//     .eyebrow {
+//       margin: 0 0 16px;
+//       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+//       font-family: "Sora", sans-serif;
+//       font-size: 10px;
+//       font-weight: 400;
+
+//       letter-spacing: 3px;
+//       text-transform: uppercase;
+
+//       opacity: 0.7;
+//     }
+
+//     .title {
+//       margin: 0 0 14px;
+//       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
+//       font-family: "Sora", sans-serif;
+//       font-size: clamp(42px, 5vw, 72px);
+//       line-height: 0.95;
+
+//       font-weight: 300;
+//       letter-spacing: -2px;
+//     }
+
+//     .text {
+//       max-width: 340px;
+//       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+//       margin: 0 0 26px;
+
+//       font-family: "Sora", sans-serif;
+//       font-size: 13px;
+//       line-height: 1.7;
+//       font-weight: 300;
+
+//       opacity: 0.8;
+//     }
+
+//     .button {
+//       display: inline-flex;
+//       align-items: center;
+//       justify-content: center;
+//       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+//       padding: 0;
+
+//       background: transparent;
+//       border: 0;
+
+//       color: #fff;
+//       padding: 7px 0px;
+
+//       font-family: "Sora", sans-serif;
+//       font-size: 11px;
+//       font-weight: 400;
+
+//       letter-spacing: 2px;
+//       text-transform: uppercase;
+
+//       cursor: pointer;
+
+//       position: relative;
+
+//       &::after {
+//         content: "";
+
+//         position: absolute;
+//         left: 0;
+//         right: 0;
+//         bottom: 0;
+
+//         height: 1px;
+
+//         background: #fff;
+
+//         transform-origin: left;
+//         transform: scaleX(1);
+
+//         transition: transform 0.35s ease;
+//       }
+
+//       &:hover::after {
+//         transform: scaleX(0);
+//       }
+//     }
+//   }
+// }
+
+// @media (max-width: 960px) {
+//   .subcategory {
+//     .overlay {
+//       background: linear-gradient(
+//         to top,
+//         rgba(0, 0, 0, 0.55) 0%,
+//         rgba(0, 0, 0, 0.12) 55%,
+//         rgba(0, 0, 0, 0) 100%
+//       );
+//     }
+
+//     .content {
+//       left: 24px;
+//       right: 24px;
+//       bottom: 44px;
+
+//       max-width: none;
+
+//       .eyebrow {
+//         font-size: 9px;
+//         letter-spacing: 2.5px;
+//         margin-bottom: 12px;
+//       }
+
+//       .title {
+//         font-size: 42px;
+//         letter-spacing: -1.5px;
+//         margin-bottom: 12px;
+//       }
+
+//       .text {
+//         max-width: 290px;
+//         font-size: 12px;
+//         line-height: 1.65;
+//         margin-bottom: 22px;
+//       }
+
+//       .button {
+//         font-size: 10px;
+//         letter-spacing: 1.8px;
+//       }
+//     }
+//   }
+// }
