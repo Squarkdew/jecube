@@ -1,17 +1,19 @@
 import { ChevronRight } from "lucide-react";
 import AnimatedMenuList from "../AnimatedMenuList/AnimatedMenuList";
 import cls from "./Style.module.scss";
+import { useTranslation } from "react-i18next";
 
 export default function GenderScreen({ category, onSelect, isMobile, open }) {
+  const { t } = useTranslation();
   const genders = [
     {
       id: "women",
-      name: "Women",
+      name: t("gender.women"),
       value: "women",
     },
     {
       id: "men",
-      name: "Men",
+      name: t("gender.men"),
       value: "men",
     },
   ];

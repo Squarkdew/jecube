@@ -1,0 +1,57 @@
+{
+  "footer": {
+    "region": "Международный сайт",
+    "chooseLanguage": "Выберите язык"
+  },
+
+  "legal": {
+    "pageTitle": "Юридическая информация",
+    "privacy-policy": {
+      "title": "Политика конфиденциальности",
+      "short": "Конфиденциальность"
+    },
+    "cookie-policy": { "title": "Политика cookies", "short": "Cookies" },
+    "terms-of-use": { "title": "Условия использования", "short": "Условия" },
+    "public-offer": { "title": "Публичная оферта", "short": "Оферта" }
+  },
+
+  "hero": {
+    "women": "Женщинам",
+    "discover": "Смотреть"
+  },
+
+  "header": {
+    "menu": "Меню",
+    "search": "Поиск"
+  },
+
+  "menu": {
+    "close": "Закрыть",
+    "my-profile": "Профиль",
+    "wishlist": "Избранное",
+    "contact-us": "Контакты",
+    "view_all": "Выйти",
+    "login": "Войти или создать аккаунт"
+  },
+
+  "gender": {
+    "women": "Женщинам",
+    "men": "Мужчинам"
+  },
+
+  "product-types": {
+    "view-all": "Смотреть всё"
+  },
+
+  "categories-hero": {
+    "shop": "Выбрать категорию",
+    "men": "Мужское",
+    "women": "Женское"
+  },
+
+  "subcategory-hero": {
+    "collection": "КОЛЛЕКЦИЯ",
+    "text": "Для того, что действительно важно. Созданы на каждый день.",
+    "explore": "Смотреть шопперы"
+  }
+}

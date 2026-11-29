@@ -15,6 +15,7 @@ import WishlistPage from "@/pages/wishlist/ui/WishlistPage";
 import CartPage from "@/pages/cart/ui/CartPage";
 import CheckoutPage from "@/pages/checkout/ui/CheckoutPage";
 import ProtectedRoute from "@/shared/routes/ProtectedRoute";
+import { LegalPage } from "@/pages/legal";
 
 export function Router() {
   return (
@@ -33,6 +34,7 @@ export function Router() {
       <Route element={<ShopLayout />}>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/legal/:slug" element={<LegalPage />} />
 
         <Route path="/verify-email" element={<VerifyEmailPage />} />
 

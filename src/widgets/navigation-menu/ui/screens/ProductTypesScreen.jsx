@@ -2,6 +2,7 @@ import cls from "./Style.module.scss";
 import AnimatedMenuList from "../AnimatedMenuList/AnimatedMenuList";
 import { useNavigate } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function ProductTypesScreen({
   category,
@@ -10,11 +11,13 @@ export default function ProductTypesScreen({
   isMobile,
   open,
 }) {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
   const types = [
     {
       id: "view-all",
-      name: "View All",
+      name: t("product-types.view-all"),
       slug: "",
     },
     ...category.types,

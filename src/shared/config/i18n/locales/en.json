@@ -1,0 +1,51 @@
+{
+  "footer": {
+    "region": "International site",
+    "chooseLanguage": "Choose language"
+  },
+  "legal": {
+    "pageTitle": "Legal pages",
+    "privacy-policy": { "title": "Privacy Policy", "short": "Privacy" },
+    "cookie-policy": { "title": "Cookie Policy", "short": "Cookies" },
+    "terms-of-use": { "title": "Terms of Use", "short": "Terms" },
+    "public-offer": { "title": "Terms of Sale", "short": "Sales" }
+  },
+  "hero": {
+    "women": "Women",
+    "discover": "Discover"
+  },
+  "header": {
+    "menu": "Menu",
+    "search": "Search"
+  },
+  "menu": {
+    "close": "Close",
+    "my-profile": "My Profile",
+    "wishlist": "Wishlist",
+    "contact-us": "Contact Us",
+    "logout": "Logout",
+    "login": "Login Or Create An Account"
+  },
+
+  "gender": {
+    "women": "Women",
+    "men": "Men"
+  },
+
+  "product-types": {
+    "view-all": "View All"
+  },
+
+  "categories-hero": {
+    "shop": "Shop by Category",
+    "men": "Men",
+    "women": "Women"
+  },
+
+  "subcategory-hero": {
+    "collection": "THE COLLECTION",
+    "shopper": "Shopper Bags",
+    "text": "Made for what matters. Designed for every day.",
+    "explore": "Explore Shoppers"
+  }
+}

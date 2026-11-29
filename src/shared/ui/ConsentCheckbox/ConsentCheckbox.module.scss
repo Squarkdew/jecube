@@ -1,0 +1,19 @@
+.label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.label input {
+  margin-top: 3px;
+}
+.label a {
+  color: inherit;
+}
+.error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #c0392b;
+}

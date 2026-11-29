@@ -15,6 +15,7 @@ import { useMenuNavigation } from "@/widgets/navigation-menu/model/useNavigation
 import { logout } from "@/features/auth/api/logout";
 import { useCartStore } from "@/entities/cart/model/useCartStore";
 import { useSearchStore } from "@/features/search/model/useSearchStore";
+import { useTranslation } from "react-i18next";
 
 export default function Header({
   transparent = false,
@@ -22,6 +23,8 @@ export default function Header({
   setIsMobileOpen,
 }) {
   const [scrolled, setScrolled] = useState(false);
+
+  const { t } = useTranslation();
 
   const isMobile = useIsMobile();
   const navigation = useMenuNavigation();
@@ -94,7 +97,7 @@ export default function Header({
               <TextAlignJustify size={18} />
             </a>
           )}
-          <span>Menu</span>
+          <span>{t("header.menu")}</span>
         </div>
         <div
           className={`${cls.searchIcon} ${
@@ -105,7 +108,7 @@ export default function Header({
           <a>
             <Search size={18} strokeWidth={1.75} />
           </a>
-          <span>Search</span>
+          <span>{t("header.search")}</span>
         </div>
       </div>
       <div className={cls.logo}>

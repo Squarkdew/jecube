@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { ChevronRight, Heart, LogOut, Phone, UserRound } from "lucide-react";
 import { useAuthStore } from "@/features/auth/model/useAuthStore";
 import { logout } from "@/features/auth/api/logout";
+import { useTranslation } from "react-i18next";
 
 export default function BottomInfoScreen({
   handleClose,
@@ -11,6 +12,8 @@ export default function BottomInfoScreen({
   open,
   startIndex,
 }) {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
   const isAuth = useAuthStore((state) => state.isAuth);
 
@@ -19,7 +22,7 @@ export default function BottomInfoScreen({
       ? [
           {
             id: "profile",
-            name: "My Profile",
+            name: t("menu.my-profile"),
             slug: "profile",
             icon: <UserRound strokeWidth={1.3} />,
           },
@@ -27,7 +30,7 @@ export default function BottomInfoScreen({
       : []),
     {
       id: "wishlist",
-      name: "Wishlist",
+      name: t("menu.wishlist"),
       slug: "wishlist",
       icon: <Heart strokeWidth={1.3} />,
     },
@@ -35,7 +38,7 @@ export default function BottomInfoScreen({
       ? [
           {
             id: "account",
-            name: "Login or create an account",
+            name: t("menu.login"),
             slug: "login",
             icon: <UserRound strokeWidth={1.3} />,
           },
@@ -44,7 +47,7 @@ export default function BottomInfoScreen({
 
     {
       id: "contacts",
-      name: "Contact us",
+      name: t("menu.contact-us"),
       slug: "contacts",
       icon: <Phone strokeWidth={1.3} />,
     },
@@ -52,7 +55,7 @@ export default function BottomInfoScreen({
       ? [
           {
             id: "logout",
-            name: "Logout",
+            name: t("menu.logout"),
             slug: "logout",
             icon: <LogOut strokeWidth={1.3} />,
           },

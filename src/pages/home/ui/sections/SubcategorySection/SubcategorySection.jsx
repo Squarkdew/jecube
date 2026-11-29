@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import cls from "./SubcategorySection.module.scss";
 import { cdn } from "@/shared/lib/image/cdn";
+import { useTranslation } from "react-i18next";
 
 const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
@@ -10,6 +11,8 @@ const END_TOP = 0.26;
 export default function SubcategorySection() {
   const wrapRef = useRef(null);
   const navigate = useNavigate();
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -62,18 +65,18 @@ export default function SubcategorySection() {
         <div className={cls.overlay} />
 
         <div className={cls.content}>
-          <span className={cls.eyebrow}>THE COLLECTION</span>
-          <h2 className={cls.title}>Shopper Bags</h2>
-          <p className={cls.text}>
-            Made for what matters. Designed for every day.
-          </p>
+          <span className={cls.eyebrow}>
+            {t("subcategory-hero.collection")}
+          </span>
+          <h2 className={cls.title}>{t("subcategory-hero.shopper")}</h2>
+          <p className={cls.text}>{t("subcategory-hero.text")}</p>
           <div className={cls.cta}>
             <button
               type="button"
               className={cls.button}
               onClick={() => navigate("/women/bags/shopper/")}
             >
-              Explore Shoppers
+              {t("subcategory-hero.explore")}
             </button>
           </div>
         </div>
